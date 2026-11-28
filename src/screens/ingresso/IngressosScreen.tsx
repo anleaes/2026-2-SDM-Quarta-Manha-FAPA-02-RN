@@ -50,6 +50,32 @@ const IngressosScreen = ({navigation}: Props) => {
         }, [])
     )
 
+    const handleDelete = async (id: number) => {
+        const res = await fetch(`http://localhost:8000/ingresso/${id}/`, {
+            method: 'DELETE',
+        })
+        setVenda(prev => prev.filter(ingresso => ingresso.id !== id))
+    }
+
+    //converter ID do espectador para nome
+    const getNomeEspectador = (id:number) => {
+        const encontrado = espectador.find((e) => e.id === id)
+        return encontrado ? encontrado.nome : `Espectador #${id}`
+    }
+    
+    //converter ID do divulgacao_evento para nome
+    const getNomePagador = (id:number) => {
+        const encontrado = divulgacao_evento.find((d) => d.id === id)
+        if (!encontrado) return `Evento Divulgado #${id}`
+        return `Evento Divulgado #${encontrado.id} -  Evento: ${encontrado.evento} - Data: ${encontrado.data}`
+    }
+
+    //converter ID do venda para nome
+    const getNomeVenda = (id:number) => {
+        const encontrado = venda.find((v) => v.id === id)
+        if (!encontrado) return `Venda #${id}`
+        return `Venda #${encontrado.id} -  Pagador: ${encontrado.pagador} - Preço: ${encontrado.preco_total}`
+    }
     
 
     return null
