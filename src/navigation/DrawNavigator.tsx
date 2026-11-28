@@ -27,13 +27,14 @@ import CriarFuncionarioScreen from '@/screens/funcionario/CriarFuncionarioScreen
 import EditarFuncionarioScreen from '@/screens/funcionario/EditarFuncionarioScreen';
 import FuncionariosScreen, { Funcionario } from '@/screens/funcionario/FuncionariosScreen';
 
+import AssinaturasScreen, { Assinatura } from '@/screens/assinatura/AssinaturasScreen';
 import CriarAssinaturaScreen from '@/screens/assinatura/CriarAssinaturaScreen';
 import EditarAssinaturaScreen from '@/screens/assinatura/EditarAssinaturaScreen';
-import AssinaturasScreen, { Assinatura } from '@/screens/assinatura/AssinaturasScreen';
 
 import VendasScreen, { Venda } from '@/screens/venda/VendasScreen';
 
 import HomeScreen from '@/screens/HomeScreen';
+import IngressosScreen from '@/screens/ingresso/IngressosScreen';
 import CriarVendaScreen from '@/screens/venda/CriarVendaScreen';
 import EditarVendaScreen from '@/screens/venda/EditarVendaScreen';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
@@ -78,6 +79,8 @@ export type DrawerParamList = {
     Venda: undefined,
     CriarVenda: undefined,
     EditarVenda: {venda: Venda}
+
+    Ingresso: undefined,
 }
 
 const Drawer = createDrawerNavigator<DrawerParamList>()
@@ -313,7 +316,6 @@ const DrawerNavigator = () => {
                     title: 'Vendas',
                 }}
             />
-        
             <Drawer.Screen
                 name='CriarVenda'
                 component={CriarVendaScreen}
@@ -322,13 +324,21 @@ const DrawerNavigator = () => {
                     title: 'Criar Venda',
                 }}
             />
-        
             <Drawer.Screen
                 name='EditarVenda'
                 component={EditarVendaScreen}
                 options={{
                     drawerItemStyle: { display: 'none'},
                     title: 'Editar Venda',
+                }}
+            />
+
+            <Drawer.Screen
+                name='Ingresso'
+                component={IngressosScreen}
+                options={{
+                    drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color}  />,
+                    title: 'Ingressos',
                 }}
             />
 
