@@ -1,6 +1,7 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import { DrawerScreenProps } from "@react-navigation/drawer";
-import { useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useState } from "react";
 import { Cupom } from "../cupom/CuponsScreen";
 import { DivulgacaoEvento } from "../divulgacao_evento/DivulgacaoEventosScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
@@ -24,6 +25,41 @@ const CriarIngressoScreen = ({navigation}: Props) => {
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
     
+    const fetchForeigns = async() => {
+        try{
+            const [resEspectador, resDivulgacaoEvento, resVenda, resCupom] = await Promise.all([
+            fetch('http://localhost:8000/espectador/'),
+            fetch('http://localhost:8000/divulgacao_evento/'),
+            fetch('http://localhost:8000/venda/'),
+            fetch('http://localhost:8000/cupom/')
+        ])
+        const dataEspectador = await resEspectador.json()
+        const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
+        const dataVenda = await resVenda.json()
+        const dataCupom = await resCupom.json()
+        
+        setEspectador(dataEspectador)
+        setEventoDivulgado(dataDivulgacaoEvento)
+        setVenda(dataVenda)
+        setCupom(dataCupom)
+
+        }catch(e){
+            setErro('Não foi possivel carregar as foreigns datas.')
+        }
+    }
+
+    useFocusEffect(
+        useCallback(() => {
+            setEspectadorId(0)
+            setEventoDivulgadoId(0)
+            setCupomId(0)
+            setVendaId(0)
+            setValidado(false)
+            setErro('')
+            fetchForeigns()
+        }, [])
+    )
+
 
 
     return null
