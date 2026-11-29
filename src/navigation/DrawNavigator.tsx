@@ -34,6 +34,7 @@ import EditarAssinaturaScreen from '@/screens/assinatura/EditarAssinaturaScreen'
 import VendasScreen, { Venda } from '@/screens/venda/VendasScreen';
 
 import HomeScreen from '@/screens/HomeScreen';
+import CriarIngressoScreen from '@/screens/ingresso/CriarIngressoScreen';
 import IngressosScreen from '@/screens/ingresso/IngressosScreen';
 import CriarVendaScreen from '@/screens/venda/CriarVendaScreen';
 import EditarVendaScreen from '@/screens/venda/EditarVendaScreen';
@@ -81,6 +82,7 @@ export type DrawerParamList = {
     EditarVenda: {venda: Venda}
 
     Ingresso: undefined,
+    CriarIngresso: undefined
 }
 
 const Drawer = createDrawerNavigator<DrawerParamList>()
@@ -339,6 +341,14 @@ const DrawerNavigator = () => {
                 options={{
                     drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color}  />,
                     title: 'Ingressos',
+                }}
+            />
+            <Drawer.Screen
+                name='CriarIngresso'
+                component={CriarIngressoScreen}
+                options={{
+                    drawerItemStyle: { display: 'none'},
+                    title: 'Criar Ingresso',
                 }}
             />
 
