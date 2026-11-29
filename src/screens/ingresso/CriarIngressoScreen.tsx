@@ -60,7 +60,59 @@ const CriarIngressoScreen = ({navigation}: Props) => {
         }, [])
     )
 
+    const handleSave = async() => {
 
+        if(!espectadorId){
+            setErro('Selecione pelo menos um espectador válido.')
+            return
+        }
+
+        if(!eventoDivulgadoId){
+            setErro('Selecione pelo menos um evento divulgado válido.')
+            return
+        }
+
+        if(!cupomId){
+            setErro('Selecione pelo menos um cupom válido.')
+            return
+        }
+
+        if(!vendaId){
+            setErro('Selecione pelo menos uma venda válida.')
+            return
+        }
+
+        setErro('')
+        setSaving(true)
+
+        try{
+            const res = await fetch('http://localhost:8000/ingresso/', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+
+                    espectador: espectadorId,
+                    evento_divulgado: eventoDivulgadoId,
+                    cupom_aplicado: cupomId,
+                    venda: vendaId,
+                    validado: validado
+                })
+            })
+
+            if(!res.ok){
+                setErro('Erro ao salvar ingresso. Verifique os campos.')
+                return
+            }
+
+            navigation.navigate("Ingresso")
+        }catch(e){
+            setErro('Não foi possivel conectar a API.')
+        }finally {
+            setSaving(false)
+        }
+    }
 
     return null
 }
