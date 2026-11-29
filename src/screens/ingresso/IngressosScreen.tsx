@@ -7,6 +7,7 @@ import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity,
 import { Cupom } from "../cupom/CuponsScreen";
 import { DivulgacaoEvento } from "../divulgacao_evento/DivulgacaoEventosScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
+import { Evento } from "../evento/EventosScreen";
 import { Venda } from "../venda/VendasScreen";
 
 
@@ -32,27 +33,31 @@ const IngressosScreen = ({navigation}: Props) => {
     const [divulgacao_evento, setDivulgacaoEvento] = useState<DivulgacaoEvento[]>([])
     const [venda, setVenda] = useState<Venda[]>([])
     const [cupom, setCupom] = useState<Cupom[]>([])
+    const [evento, setEvento] = useState<Evento[]>([])
     const [carregamento, setCarregamento] = useState(true)
 
     const fetchDados = async() => {
         setCarregamento(true)
-        const [resIngresso, resEspectador, resDivulgacaoEvento, resVenda, resCupom] = await Promise.all([
+        const [resIngresso, resEspectador, resDivulgacaoEvento, resVenda, resCupom, resEvento] = await Promise.all([
             fetch('http://localhost:8000/ingresso/', { cache: 'no-store'}),
             fetch('http://localhost:8000/espectador/', { cache: 'no-store'}),
             fetch('http://localhost:8000/divulgacao_evento/', { cache: 'no-store'}),
             fetch('http://localhost:8000/venda/', { cache: 'no-store'}),
-            fetch('http://localhost:8000/cupom/', { cache: 'no-store'})
+            fetch('http://localhost:8000/cupom/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/evento/', { cache: 'no-store'})
         ])
         const dataIngresso = await resIngresso.json()
         const dataEspectador = await resEspectador.json()
         const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
         const dataVenda = await resVenda.json()
         const dataCupom = await resCupom.json()
+        const dataEvento = await resEvento.json()
         setIngresso(dataIngresso)
         setEspectador(dataEspectador)
         setDivulgacaoEvento(dataDivulgacaoEvento)
         setVenda(dataVenda)
         setCupom(dataCupom)
+        setEvento(dataEvento)
         setCarregamento(false)
     }
     
@@ -75,11 +80,18 @@ const IngressosScreen = ({navigation}: Props) => {
         return encontrado ? encontrado.nome : `Espectador #${id}`
     }
     
+    //converter ID do evento para nome
+    const getNomeEvento = (id:number) => {
+        const encontrado = espectador.find((ev) => ev.id === id)
+        return encontrado ? encontrado.nome : `Evento #${id}`
+    }
+    
+
     //converter ID do divulgacao_evento para nome
     const getNomeEventoDivulgado = (id:number) => {
         const encontrado = divulgacao_evento.find((d) => d.id === id)
         if (!encontrado) return `Evento Divulgado #${id}`
-        return `ID: #${encontrado.id} -  Evento: ${encontrado.evento} - Data: ${encontrado.data}`
+        return `ID: #${encontrado.id} -  Evento: ${getNomeEvento(encontrado.evento)} - Data: ${encontrado.data}`
     }
 
     //converter ID do cupom para nome
@@ -93,7 +105,7 @@ const IngressosScreen = ({navigation}: Props) => {
     const getNomeVenda = (id:number) => {
         const encontrado = venda.find((v) => v.id === id)
         if (!encontrado) return `Venda #${id}`
-        return `ID: #${encontrado.id} -  Pagador: ${encontrado.pagador} - Preço: R$${encontrado.preco_total}`
+        return `ID: #${encontrado.id} -  Pagador: ${getNomeEspectador(encontrado.pagador)} - Preço: R$${encontrado.preco_total}`
     }
 
     
