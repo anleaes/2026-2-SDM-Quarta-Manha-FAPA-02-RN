@@ -203,7 +203,7 @@ const IngressosScreen = ({navigation}: Props) => {
             )}
             <TouchableOpacity
                 style={styles.fab}
-                onPress={() => navigation.navigate('CriarVenda')}
+                onPress={() => {} /*navigation.navigate('CriarIngresso')*/}
             >
                 <Ionicons name="add" size={28} color="#fff"/>
             </TouchableOpacity>
