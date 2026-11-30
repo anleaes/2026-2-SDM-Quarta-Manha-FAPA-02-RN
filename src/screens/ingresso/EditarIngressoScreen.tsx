@@ -1,6 +1,7 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import { DrawerScreenProps } from "@react-navigation/drawer";
-import { useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useState } from "react";
 import { Cupom } from "../cupom/CuponsScreen";
 import { DivulgacaoEvento } from "../divulgacao_evento/DivulgacaoEventosScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
@@ -20,7 +21,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
     const [cupom, setCupom] = useState<Cupom[]>([])
     const [venda, setVenda] = useState<Venda[]>([])
     const [evento, setEvento] = useState<Evento[]>([])
-    
+
     const [espectadorId, setEspectadorId] = useState(ingresso.espectador)
     const [eventoDivulgadoId, setEventoDivulgadoId] = useState(ingresso.evento_divulgado)
     const [cupomId, setCupomId] = useState(ingresso.cupom_aplicado)
@@ -29,6 +30,44 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
     
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
+
+    const fetchForeigns = async() => {
+        try{
+            const [resEspectador, resDivulgacaoEvento, resVenda, resCupom, resEvento] = await Promise.all([
+            fetch('http://localhost:8000/espectador/'),
+            fetch('http://localhost:8000/divulgacao_evento/'),
+            fetch('http://localhost:8000/venda/'),
+            fetch('http://localhost:8000/cupom/'),
+            fetch('http://localhost:8000/evento/')
+        ])
+        const dataEspectador = await resEspectador.json()
+        const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
+        const dataVenda = await resVenda.json()
+        const dataCupom = await resCupom.json()
+        const dataEvento = await resEvento.json()
+        
+        setEspectador(dataEspectador)
+        setEventoDivulgado(dataDivulgacaoEvento)
+        setVenda(dataVenda)
+        setCupom(dataCupom)
+        setEvento(dataEvento)
+
+        }catch(e){
+            setErro('Não foi possivel carregar as foreigns datas.')
+        }
+    }
+
+    useFocusEffect(
+        useCallback(() => {
+            setEspectadorId(ingresso.espectador)
+            setEventoDivulgadoId(ingresso.evento_divulgado)
+            setCupomId(ingresso.cupom_aplicado)
+            setVendaId(ingresso.venda)
+            setValidado(ingresso.validado)
+            setErro('')
+            fetchForeigns()
+        }, [ingresso])
+    )
 
 }
 
