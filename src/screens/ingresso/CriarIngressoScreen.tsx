@@ -1,5 +1,6 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import { Picker } from "@expo/ui";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
@@ -121,6 +122,7 @@ const CriarIngressoScreen = ({navigation}: Props) => {
         }
     }
 
+
     //converter ID do espectador para nome
     const getNomeEspectador = (id:number) => {
         const encontrado = espectador.find((e) => e.id === id)
@@ -232,7 +234,20 @@ const CriarIngressoScreen = ({navigation}: Props) => {
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}> Validado: </Text>
                         </View>
-
+                        
+                        
+                        <TouchableOpacity
+                            style={styles.checkboxItem}
+                            activeOpacity={0.75}
+                            onPress={() => setValidado(prev => !prev)}
+                        >
+                            <Ionicons
+                                name={validado ? "checkbox" : "square-outline"}
+                                size={22}
+                                color={validado ? COR_ENTIDADE : "#444"}
+                            />
+                            <Text style={styles.checkboxLabel}>{validado ? "Validado" : "Não validado"}</Text>
+                        </TouchableOpacity>
                         
                     </View>
 
