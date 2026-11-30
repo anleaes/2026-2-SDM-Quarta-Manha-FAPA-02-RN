@@ -51,6 +51,12 @@ const CartoesVIPScreen = ({navigation}: Props) => {
         setCartaoVIP(prev => prev.filter(cartaoVIP => cartaoVIP.id !== id))
     }
 
+    //converter ID do espectador para nome
+    const getNomeEspectador = (id:number) => {
+        const encontrado = espectador.find((e) => e.id === id)
+        return encontrado ? encontrado.nome : `Espectador #${id}`
+    }
+
     return null
 } 
 
