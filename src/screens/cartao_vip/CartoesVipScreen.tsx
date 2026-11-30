@@ -140,7 +140,7 @@ const CartoesVIPScreen = ({navigation}: Props) => {
                 resizeMode="cover"
             />
             
-            <Text style={styles.titulo}>Ingressos</Text>
+            <Text style={styles.titulo}>Cartões VIP</Text>
             {carregamento ? (
                 <ActivityIndicator size="large" color={COR_APP}/>
             ) : (
