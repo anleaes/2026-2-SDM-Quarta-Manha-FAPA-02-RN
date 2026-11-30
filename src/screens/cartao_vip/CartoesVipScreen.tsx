@@ -153,7 +153,7 @@ const CartoesVIPScreen = ({navigation}: Props) => {
             )}
             <TouchableOpacity
                 style={styles.fab}
-                onPress={() => navigation.navigate('CriarIngresso')}
+                onPress={() => navigation.navigate('CriarCartaoVIP')}
             >
                 <Ionicons name="add" size={28} color="#fff"/>
             </TouchableOpacity>
