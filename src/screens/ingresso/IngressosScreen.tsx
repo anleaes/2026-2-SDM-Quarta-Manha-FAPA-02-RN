@@ -117,7 +117,7 @@ const IngressosScreen = ({navigation}: Props) => {
             <View style={styles.cardBotoes}>
                 <TouchableOpacity
                     style={styles.editButton}
-                    onPress={() => {} /*navigation.navigate("EditarIngresso", {ingresso: item})*/}
+                    onPress={() => navigation.navigate("EditarIngresso", {ingresso: item})}
                 >
                     <Text style={styles.buttonText}>Editar</Text>
                 </TouchableOpacity>

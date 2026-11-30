@@ -37,11 +37,11 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
     const fetchForeigns = async() => {
         try{
             const [resEspectador, resDivulgacaoEvento, resVenda, resCupom, resEvento] = await Promise.all([
-            fetch('http://localhost:8000/espectador/'),
-            fetch('http://localhost:8000/divulgacao_evento/'),
-            fetch('http://localhost:8000/venda/'),
-            fetch('http://localhost:8000/cupom/'),
-            fetch('http://localhost:8000/evento/')
+            fetch('http://localhost:8000/espectador/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/divulgacao_evento/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/venda/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/cupom/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/evento/', { cache: 'no-store'})
         ])
         const dataEspectador = await resEspectador.json()
         const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
