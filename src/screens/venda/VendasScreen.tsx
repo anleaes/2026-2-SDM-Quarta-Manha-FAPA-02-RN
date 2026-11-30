@@ -31,8 +31,8 @@ const VendasScreen = ({navigation}: Props) => {
     const [funcionario, setFuncionario] = useState<Funcionario[]>([])
     const [pagador, setPagador] = useState<Espectador[]>([])
     const [ingresso, setIngresso] = useState<Ingresso[]>([])
-    const [evento, setEvento] = useState<Evento[]>([])
-    const [divulgacaoEvetno, setDivulgacaoEvento] = useState<DivulgacaoEvento[]>([])
+    const [eventos, setEvento] = useState<Evento[]>([])
+    const [divulgacaoEvento, setDivulgacaoEvento] = useState<DivulgacaoEvento[]>([])
     const [carregamento, setCarregamento] = useState(true)
 
     const fetchDados = async() => {
@@ -83,6 +83,17 @@ const VendasScreen = ({navigation}: Props) => {
     const getNomePagador = (id:number) => {
         const encontrado = pagador.find((p) => p.id === id)
         return encontrado ? encontrado.nome : `Pagador #${id}`
+    }
+
+    //Preparar ingresso para listagem
+    const formatarIngresso = (ing: Ingresso) => {
+        const espectadorNome = getNomePagador(ing.espectador)
+        const divulgacao = divulgacaoEvento.find((d) => d.id == ing.evento_divulgado)
+        const evento = divulgacao ? eventos.find((e) => e.id === divulgacao.evento) : null
+        const nomeEvento = evento ? evento.nome : `Evento #${ing.evento_divulgado}`
+        const dataEvento = divulgacao ? divulgacao.data : ''
+
+        return `ID: #${ing.id} - Espectador: ${espectadorNome} - Data: ${dataEvento} - Evento: ${nomeEvento} - Preço: ${ing.preco_final} - Validado: ${ing.validado ? "Validado" : "Não validado"}`
     }
 
     const renderItem = ({item}: {item: Venda}) => (
