@@ -4,8 +4,11 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { DivulgacaoEvento } from "../divulgacao_evento/DivulgacaoEventosScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
+import { Evento } from "../evento/EventosScreen";
 import { Funcionario } from "../funcionario/FuncionariosScreen";
+import { Ingresso } from "../ingresso/IngressosScreen";
 
 
 type Props = DrawerScreenProps<DrawerParamList, "Venda">
@@ -27,21 +30,33 @@ const VendasScreen = ({navigation}: Props) => {
     const [venda, setVenda] = useState<Venda[]>([])
     const [funcionario, setFuncionario] = useState<Funcionario[]>([])
     const [pagador, setPagador] = useState<Espectador[]>([])
+    const [ingresso, setIngresso] = useState<Ingresso[]>([])
+    const [evento, setEvento] = useState<Evento[]>([])
+    const [divulgacaoEvetno, setDivulgacaoEvento] = useState<DivulgacaoEvento[]>([])
     const [carregamento, setCarregamento] = useState(true)
 
     const fetchDados = async() => {
         setCarregamento(true)
-        const [resVenda, resFuncionario, resEspectador] = await Promise.all([
+        const [resVenda, resFuncionario, resEspectador, resIngresso, resEvento, resDivulgacaoEvento] = await Promise.all([
             fetch('http://localhost:8000/venda/', { cache: 'no-store'}),
             fetch('http://localhost:8000/funcionario/', { cache: 'no-store'}),
-            fetch('http://localhost:8000/espectador/', { cache: 'no-store'})
+            fetch('http://localhost:8000/espectador/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/ingresso/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/evento/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/divulgacao_evento/', { cache: 'no-store'})
         ])
         const dataVenda = await resVenda.json()
         const dataFuncionario = await resFuncionario.json()
         const dataEspectador = await resEspectador.json()
+        const dataIngresso = await resIngresso.json()
+        const dataEvento = await resEvento.json()
+        const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
         setVenda(dataVenda)
         setFuncionario(dataFuncionario)
         setPagador(dataEspectador)
+        setIngresso(dataIngresso)
+        setEvento(dataEvento)
+        setDivulgacaoEvento(dataDivulgacaoEvento)
         setCarregamento(false)
     }
     
