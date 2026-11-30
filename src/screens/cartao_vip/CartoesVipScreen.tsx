@@ -78,7 +78,7 @@ const CartoesVIPScreen = ({navigation}: Props) => {
             <View style={styles.cardBotoes}>
                 <TouchableOpacity
                     style={styles.editButton}
-                    onPress={() => {} /*navigation.navigate("EditarIngresso", {cartaoVIP: item})*/}
+                    onPress={() => navigation.navigate("EditarCartaoVIP", {cartaoVIP: item})}
                 >
                     <Text style={styles.buttonText}>Editar</Text>
                 </TouchableOpacity>
