@@ -40,6 +40,7 @@ import EditarIngressoScreen from '@/screens/ingresso/EditarIngressoScreen';
 import IngressosScreen, { Ingresso } from '@/screens/ingresso/IngressosScreen';
 
 import CartoesVIPScreen from '@/screens/cartao_vip/CartoesVipScreen';
+import CriarCartaoVIPScreen from '@/screens/cartao_vip/CriarCartaoVipScreen';
 import HomeScreen from '@/screens/HomeScreen';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -89,6 +90,7 @@ export type DrawerParamList = {
     EditarIngresso: {ingresso: Ingresso}
 
     CartaoVIP: undefined,
+    CriarCartaoVIP: undefined,
 }
 
 const Drawer = createDrawerNavigator<DrawerParamList>()
@@ -372,6 +374,14 @@ const DrawerNavigator = () => {
                 options={{
                     drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color}  />,
                     title: 'Cartões VIP',
+                }}
+            />
+            <Drawer.Screen
+                name='CriarCartaoVIP'
+                component={CriarCartaoVIPScreen}
+                options={{
+                    drawerItemStyle: { display: 'none'},
+                    title: 'Criar Cartão VIP',
                 }}
             />
         </Drawer.Navigator>
