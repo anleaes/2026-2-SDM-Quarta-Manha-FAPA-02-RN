@@ -35,7 +35,8 @@ import VendasScreen, { Venda } from '@/screens/venda/VendasScreen';
 
 import HomeScreen from '@/screens/HomeScreen';
 import CriarIngressoScreen from '@/screens/ingresso/CriarIngressoScreen';
-import IngressosScreen from '@/screens/ingresso/IngressosScreen';
+import EditarIngressoScreen from '@/screens/ingresso/EditarIngressoScreen';
+import IngressosScreen, { Ingresso } from '@/screens/ingresso/IngressosScreen';
 import CriarVendaScreen from '@/screens/venda/CriarVendaScreen';
 import EditarVendaScreen from '@/screens/venda/EditarVendaScreen';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
@@ -82,7 +83,8 @@ export type DrawerParamList = {
     EditarVenda: {venda: Venda}
 
     Ingresso: undefined,
-    CriarIngresso: undefined
+    CriarIngresso: undefined,
+    EditarIngresso: {ingresso: Ingresso}
 }
 
 const Drawer = createDrawerNavigator<DrawerParamList>()
@@ -349,6 +351,14 @@ const DrawerNavigator = () => {
                 options={{
                     drawerItemStyle: { display: 'none'},
                     title: 'Criar Ingresso',
+                }}
+            />
+            <Drawer.Screen
+                name='EditarIngresso'
+                component={EditarIngressoScreen}
+                options={{
+                    drawerItemStyle: { display: 'none'},
+                    title: 'Editar Ingresso',
                 }}
             />
 
