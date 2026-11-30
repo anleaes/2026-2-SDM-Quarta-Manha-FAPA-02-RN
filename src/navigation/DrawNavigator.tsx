@@ -31,14 +31,18 @@ import AssinaturasScreen, { Assinatura } from '@/screens/assinatura/AssinaturasS
 import CriarAssinaturaScreen from '@/screens/assinatura/CriarAssinaturaScreen';
 import EditarAssinaturaScreen from '@/screens/assinatura/EditarAssinaturaScreen';
 
+import CriarVendaScreen from '@/screens/venda/CriarVendaScreen';
+import EditarVendaScreen from '@/screens/venda/EditarVendaScreen';
 import VendasScreen, { Venda } from '@/screens/venda/VendasScreen';
 
-import HomeScreen from '@/screens/HomeScreen';
 import CriarIngressoScreen from '@/screens/ingresso/CriarIngressoScreen';
 import EditarIngressoScreen from '@/screens/ingresso/EditarIngressoScreen';
 import IngressosScreen, { Ingresso } from '@/screens/ingresso/IngressosScreen';
-import CriarVendaScreen from '@/screens/venda/CriarVendaScreen';
-import EditarVendaScreen from '@/screens/venda/EditarVendaScreen';
+
+import CartoesVIPScreen, { CartaoVIP } from '@/screens/cartao_vip/CartoesVipScreen';
+import CriarCartaoVIPScreen from '@/screens/cartao_vip/CriarCartaoVipScreen';
+import EditarCartaoVipScreen from '@/screens/cartao_vip/EditarCartaoVipScreen';
+import HomeScreen from '@/screens/HomeScreen';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import CustomDrawerContent from '../components/CustomDrawerContent';
@@ -85,6 +89,10 @@ export type DrawerParamList = {
     Ingresso: undefined,
     CriarIngresso: undefined,
     EditarIngresso: {ingresso: Ingresso}
+
+    CartaoVIP: undefined,
+    CriarCartaoVIP: undefined,
+    EditarCartaoVIP: {cartaoVIP: CartaoVIP}
 }
 
 const Drawer = createDrawerNavigator<DrawerParamList>()
@@ -362,6 +370,30 @@ const DrawerNavigator = () => {
                 }}
             />
 
+            <Drawer.Screen
+                name='CartaoVIP'
+                component={CartoesVIPScreen}
+                options={{
+                    drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color}  />,
+                    title: 'Cartões VIP',
+                }}
+            />
+            <Drawer.Screen
+                name='CriarCartaoVIP'
+                component={CriarCartaoVIPScreen}
+                options={{
+                    drawerItemStyle: { display: 'none'},
+                    title: 'Criar Cartão VIP',
+                }}
+            />
+            <Drawer.Screen
+                name='EditarCartaoVIP'
+                component={EditarCartaoVipScreen}
+                options={{
+                    drawerItemStyle: { display: 'none'},
+                    title: 'Editar Cartão VIP',
+                }}
+            />
         </Drawer.Navigator>
     )
 }
