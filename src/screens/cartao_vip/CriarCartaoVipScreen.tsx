@@ -47,6 +47,52 @@ const CriarCartaoVIPScreen = ({navigation}: Props) => {
         }, [])
     )
 
+    const handleSave = async() => {
+
+        if(!espectadorId){
+            setErro('Selecione pelo menos um espectador válido.')
+            return
+        }
+
+        if(!assinaturaId){
+            setErro('Selecione pelo menos uma assinatura válido.')
+            return
+        }
+
+        if(!validade.trim()){
+            setErro('Selecione pelo menos uma validade.')
+            return
+        }
+
+        setErro('')
+        setSaving(true)
+
+        try{
+            const res = await fetch('http://localhost:8000/cartao_vip/', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+
+                    espectador: espectadorId,
+                    assinatura: assinaturaId,
+                    validade: validade
+                })
+            })
+
+            if(!res.ok){
+                setErro('Erro ao salvar cartão VIP. Verifique os campos.')
+                return
+            }
+
+            navigation.navigate("CartaoVIP")
+        }catch(e){
+            setErro('Não foi possivel conectar a API.')
+        }finally {
+            setSaving(false)
+        }
+    }
 
     return null
 }
