@@ -1,8 +1,9 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Assinatura } from "../assinatura/AssinaturasScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
 
@@ -22,7 +23,7 @@ const COR_APP_SEC = 'rgba(221, 42, 42, 0.151)'
 
 const CartoesVIPScreen = ({navigation}: Props) => {
 
-    const [CartaoVIP, setCartaoVIP] = useState<CartaoVIP[]>([])
+    const [cartaoVIP, setCartaoVIP] = useState<CartaoVIP[]>([])
     const [espectador, setEspectador] = useState<Espectador[]>([])
     const [assinatura, setAssinatura] = useState<Assinatura[]>([])
     const [carregamento, setCarregamento] = useState(true)
@@ -129,7 +130,36 @@ const CartoesVIPScreen = ({navigation}: Props) => {
         </View>
     )
 
-    return null
+    return (
+        <View style={styles.container}>
+
+            {/*Adicionar o background image*/}
+            <Image
+                source={require('@/assets/images/bg_padrao.jpg')}
+                style={[StyleSheet.absoluteFill, styles.bgImage]}
+                resizeMode="cover"
+            />
+            
+            <Text style={styles.titulo}>Ingressos</Text>
+            {carregamento ? (
+                <ActivityIndicator size="large" color={COR_APP}/>
+            ) : (
+                <FlatList
+                    data={cartaoVIP}
+                    keyExtractor={(item) => item.id.toString()}
+                    renderItem={renderItem}
+                    contentContainerStyle = {{paddingBottom: 110}}
+                />
+            )}
+            <TouchableOpacity
+                style={styles.fab}
+                onPress={() => navigation.navigate('CriarIngresso')}
+            >
+                <Ionicons name="add" size={28} color="#fff"/>
+            </TouchableOpacity>
+        </View>
+    )
+    
 } 
 
 const styles = StyleSheet.create({
