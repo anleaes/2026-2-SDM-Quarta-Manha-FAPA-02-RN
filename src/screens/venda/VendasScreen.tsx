@@ -4,8 +4,11 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { DivulgacaoEvento } from "../divulgacao_evento/DivulgacaoEventosScreen";
 import { Espectador } from "../espectador/EspectadoresScreen";
+import { Evento } from "../evento/EventosScreen";
 import { Funcionario } from "../funcionario/FuncionariosScreen";
+import { Ingresso } from "../ingresso/IngressosScreen";
 
 
 type Props = DrawerScreenProps<DrawerParamList, "Venda">
@@ -27,21 +30,33 @@ const VendasScreen = ({navigation}: Props) => {
     const [venda, setVenda] = useState<Venda[]>([])
     const [funcionario, setFuncionario] = useState<Funcionario[]>([])
     const [pagador, setPagador] = useState<Espectador[]>([])
+    const [ingresso, setIngresso] = useState<Ingresso[]>([])
+    const [eventos, setEvento] = useState<Evento[]>([])
+    const [divulgacaoEvento, setDivulgacaoEvento] = useState<DivulgacaoEvento[]>([])
     const [carregamento, setCarregamento] = useState(true)
 
     const fetchDados = async() => {
         setCarregamento(true)
-        const [resVenda, resFuncionario, resEspectador] = await Promise.all([
+        const [resVenda, resFuncionario, resEspectador, resIngresso, resEvento, resDivulgacaoEvento] = await Promise.all([
             fetch('http://localhost:8000/venda/', { cache: 'no-store'}),
             fetch('http://localhost:8000/funcionario/', { cache: 'no-store'}),
-            fetch('http://localhost:8000/espectador/', { cache: 'no-store'})
+            fetch('http://localhost:8000/espectador/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/ingresso/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/evento/', { cache: 'no-store'}),
+            fetch('http://localhost:8000/divulgacao_evento/', { cache: 'no-store'})
         ])
         const dataVenda = await resVenda.json()
         const dataFuncionario = await resFuncionario.json()
         const dataEspectador = await resEspectador.json()
+        const dataIngresso = await resIngresso.json()
+        const dataEvento = await resEvento.json()
+        const dataDivulgacaoEvento = await resDivulgacaoEvento.json()
         setVenda(dataVenda)
         setFuncionario(dataFuncionario)
         setPagador(dataEspectador)
+        setIngresso(dataIngresso)
+        setEvento(dataEvento)
+        setDivulgacaoEvento(dataDivulgacaoEvento)
         setCarregamento(false)
     }
     
@@ -70,71 +85,106 @@ const VendasScreen = ({navigation}: Props) => {
         return encontrado ? encontrado.nome : `Pagador #${id}`
     }
 
-    const renderItem = ({item}: {item: Venda}) => (
-        <View style={styles.card}>
+    //Preparar ingresso para listagem
+    const formatarIngresso = (ing: Ingresso) => {
+        const espectadorNome = getNomePagador(ing.espectador)
+        const divulgacao = divulgacaoEvento.find((d) => d.id == ing.evento_divulgado)
+        const evento = divulgacao ? eventos.find((e) => e.id === divulgacao.evento) : null
+        const nomeEvento = evento ? evento.nome : `Evento #${ing.evento_divulgado}`
+        const dataEvento = divulgacao ? divulgacao.data : ''
 
-            {/*Botoes card*/}
-            <View style={styles.cardBotoes}>
-                <TouchableOpacity
-                    style={styles.editButton}
-                    onPress={() => navigation.navigate("EditarVenda", {venda: item})}
-                >
-                    <Text style={styles.buttonText}>Editar</Text>
-                </TouchableOpacity>
+        return `ID: #${ing.id} - Espectador: ${espectadorNome} - Data: ${dataEvento} - Evento: ${nomeEvento} - Preço: ${ing.preco_final} - Validado: ${ing.validado ? "Validado" : "Não validado"}`
+    }
 
-                <TouchableOpacity
-                    style={styles.deleteButton}
-                    onPress={() => handleDelete(item.id)}
-                >
-                    <Text style={styles.buttonText}>Deletar</Text>
-                </TouchableOpacity>
+    const renderItem = ({item}: {item: Venda}) => {
+        
+        const ingressoVenda = ingresso.filter((ing) => ing.venda === item.id)
+        
+        return (
+            <View style={styles.card}>
+
+                {/*Botoes card*/}
+                <View style={styles.cardBotoes}>
+                    <TouchableOpacity
+                        style={styles.editButton}
+                        onPress={() => navigation.navigate("EditarVenda", {venda: item})}
+                    >
+                        <Text style={styles.buttonText}>Editar</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        style={styles.deleteButton}
+                        onPress={() => handleDelete(item.id)}
+                    >
+                        <Text style={styles.buttonText}>Deletar</Text>
+                    </TouchableOpacity>
+                </View>
+
+
+                {/*Linha tracejada*/}
+                <View style={styles.containerCabecalho}>
+                    <Text style={styles.nome}>VENDA : #{item.id}</Text>
+                </View>
+
+                {/*ID*/}
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> ID: </Text>
+                    {item.id}
+                </Text>
+
+                {/*Funcionario*/}
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Funcionario: </Text>
+                    {getNomeFuncionario(item.funcionario)}
+                </Text>
+
+                {/*Pagador*/}
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Pagador: </Text>
+                    {getNomePagador(item.pagador)}
+                </Text>
+
+                
+
+                {/*Preço Base*/} 
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Preço Total: </Text>
+                    R${item.preco_total}
+                </Text>
+
+                {/*Data*/} 
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Ultima Edição: </Text>
+                    {item.ultima_edicao}
+                </Text>
+
+                {/*Status*/} 
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Status: </Text>
+                    {item.status}
+                </Text>
+
+                {/*Lista de Ingressos*/} 
+                
+                <Text style={styles.campoTexto}>
+                    <Text style={styles.label}> Ingressos: </Text>
+                    {ingressoVenda.length}
+                </Text>
+                <View style={styles.listaEventos}>
+                    {ingressoVenda.map((ing) => (
+                        <Text key={ing.id} style={styles.itemEvento}>
+                            • {formatarIngresso(ing)}
+                        </Text>
+                    ))}
+                </View>
+
             </View>
-
-
-            {/*Linha tracejada*/}
-            <View style={styles.containerCabecalho}>
-                <Text style={styles.nome}>VENDA : #{item.id}</Text>
-            </View>
-
-            {/*ID*/}
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> ID: </Text>
-                {item.id}
-            </Text>
-
-            {/*Funcionario*/}
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Funcionario: </Text>
-                {getNomeFuncionario(item.funcionario)}
-            </Text>
-
-            {/*Pagador*/}
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Pagador: </Text>
-                {getNomePagador(item.pagador)}
-            </Text>
-
-            
-
-            {/*Preço Base*/} 
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Preço Total: </Text>
-                R${item.preco_total}
-            </Text>
-
-            {/*Data*/} 
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Ultima Edição: </Text>
-                {item.ultima_edicao}
-            </Text>
-
-            {/*Status*/} 
-            <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Status: </Text>
-                {item.status}
-            </Text>
-        </View>
-    )
+        )
+    }
+        
+        
+        
+        
     
 
     return (
