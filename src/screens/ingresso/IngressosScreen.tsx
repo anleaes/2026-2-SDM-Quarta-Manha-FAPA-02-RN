@@ -91,7 +91,7 @@ const IngressosScreen = ({navigation}: Props) => {
     const getNomeEventoDivulgado = (id:number) => {
         const encontrado = divulgacao_evento.find((d) => d.id === id)
         if (!encontrado) return `Evento Divulgado #${id}`
-        return `ID: #${encontrado.id} -  Evento: ${getNomeEvento(encontrado.evento)} - Data: ${encontrado.data}`
+        return `ID: #${encontrado.id} -  Evento: ${getNomeEvento(encontrado.evento)} - Preço base: R$${encontrado.preco_base} - Data: ${encontrado.data}`
     }
 
     //converter ID do cupom para nome
