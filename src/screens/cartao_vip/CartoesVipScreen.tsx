@@ -44,6 +44,12 @@ const CartoesVIPScreen = ({navigation}: Props) => {
         }, [])
     )
 
+    const handleDelete = async (id: number) => {
+        const res = await fetch(`http://localhost:8000/cartao_vip/${id}/`, {
+            method: 'DELETE',
+        })
+        setCartaoVIP(prev => prev.filter(cartaoVIP => cartaoVIP.id !== id))
+    }
 
     return null
 } 
