@@ -71,7 +71,7 @@ const IngressosScreen = ({navigation}: Props) => {
         const res = await fetch(`http://localhost:8000/ingresso/${id}/`, {
             method: 'DELETE',
         })
-        setVenda(prev => prev.filter(ingresso => ingresso.id !== id))
+        setIngresso(prev => prev.filter(ingresso => ingresso.id !== id))
     }
 
     //converter ID do espectador para nome
