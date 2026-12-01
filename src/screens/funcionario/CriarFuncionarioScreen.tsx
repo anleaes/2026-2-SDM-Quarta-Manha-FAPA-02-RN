@@ -36,7 +36,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
     const [telefone, setTelefone] = useState('')
     const [email, setEmail] = useState('')
 
-    const [genero, setGenero] = useState('')
+    const [genero, setGenero] = useState('M') //evitar que volte 400 do django
 
     const [cargo, setCargo] = useState('')
     const [sede_de_trabalho, setSedeTrabalho] = useState(0)
