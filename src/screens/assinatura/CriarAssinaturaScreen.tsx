@@ -206,9 +206,8 @@ const CriarAssinaturaScreen = ({navigation}: Props) => {
                         <TextInput
                             value={custo_mensal}
                             onChangeText={setCustoMensal}
-                            style={[styles.input, styles.textArea]}
-                            multiline
-                            textAlignVertical="top"
+                            style={[styles.input, styles.input]}
+                            keyboardType="decimal-pad"
                             placeholder="1.0"
                             placeholderTextColor='#777'
                         />
