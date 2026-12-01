@@ -117,7 +117,7 @@ const EditarEspectadorScreen = ({route, navigation}: Props) => {
                 
                 {/*Titulo*/}
                 <View style={styles.tituloBox}>
-                    <Text style={styles.titulo}>Editar ESPECTADOR</Text>
+                    <Text style={styles.titulo}>EDITAR ESPECTADOR</Text>
                 </View>
 
                 {/*Corpo do formulario*/}
@@ -146,7 +146,7 @@ const EditarEspectadorScreen = ({route, navigation}: Props) => {
                             value={data_nascimento}
                             onChangeText={setDataNascimento}
                             style={styles.input}
-                            placeholder="AAAA-MM--DD"
+                            placeholder="AAAA-MM-DD"
                             placeholderTextColor="#777"
                         />
                     </View>
@@ -181,7 +181,9 @@ const EditarEspectadorScreen = ({route, navigation}: Props) => {
 
                     {/*Gênero*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Gênero: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Gênero: </Text>
+                        </View>
                         <Picker selectedValue={genero} onValueChange={setGenero}>
                             {GENEROS.map(g => (
                                 <Picker.Item key={g.value} label={g.label} value={g.value} />
@@ -191,7 +193,9 @@ const EditarEspectadorScreen = ({route, navigation}: Props) => {
 
                     {/*Sede de Registro*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Sede de Registro: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Sede de Registro: </Text>
+                        </View>
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_registro} onValueChange={setSedeRegistro}>

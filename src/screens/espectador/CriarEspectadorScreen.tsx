@@ -226,7 +226,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/* Ads por Email */}
                     <View style={styles.campoGrupo}>
-                        <Checkbox label="Ads por Email" value={ads_por_email} onValueChange={setAds} />
+                        <Checkbox  label="Ads por Email" value={ads_por_email} onValueChange={setAds} />
                     </View>
 
                     {/*Botão para envio*/}
