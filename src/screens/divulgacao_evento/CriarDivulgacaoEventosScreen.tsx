@@ -66,7 +66,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
         }
 
         if(!sedeId){
-            setErro('Selecione pelo menos uma sede válido.')
+            setErro('Selecione uma sede válida.')
             return
         }
 
