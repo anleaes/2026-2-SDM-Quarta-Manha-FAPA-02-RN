@@ -86,6 +86,12 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!sede_de_trabalho){
+            setErro('O campo Sede de Trabalho é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
 
