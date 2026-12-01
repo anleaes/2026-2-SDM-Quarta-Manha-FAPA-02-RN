@@ -121,16 +121,16 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}>Custo Mensal: </Text>
-                {item.custo_mensal}
+                R${item.custo_mensal}
             </Text>
 
             <Text style={styles.label}>[ Benefícios ]</Text>
             <View>
                 {item.beneficios.map((beneficioId) => (
-                                        <Text key={beneficioId} style={styles.itemBeneficio}>
-                                            • {getNomeBeneficio(beneficioId)}
-                                        </Text>
-                                    ))}
+                    <Text key={beneficioId} style={styles.itemBeneficio}>
+                        • {getNomeBeneficio(beneficioId)}
+                    </Text>
+                ))}
             </View>
 
             
@@ -160,7 +160,7 @@ const AssinaturasScreen = ({navigation}: Props) => {
                     data={assinaturas}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
+                    contentContainerStyle = {{paddingBottom: 110}}
                     style={styles.listaContainer}
                 />
             )}
@@ -240,7 +240,8 @@ const styles = StyleSheet.create({
     banner:{
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 6
+        marginBottom: 6,
+        gap: 6
     },
     bannerThumb:{
         width: 70,
