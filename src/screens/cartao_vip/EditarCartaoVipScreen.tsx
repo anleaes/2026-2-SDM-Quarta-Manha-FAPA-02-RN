@@ -60,7 +60,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
         }
 
         if(!assinaturaId){
-            setErro('Selecione pelo menos uma assinatura válido.')
+            setErro('Selecione uma assinatura válida.')
             return
         }
 
