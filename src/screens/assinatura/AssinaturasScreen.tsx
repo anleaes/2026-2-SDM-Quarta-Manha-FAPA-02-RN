@@ -19,6 +19,9 @@ export type Assinatura = {
     beneficios: number[];
 }
 
+const COR_APP= 'rgb(207, 67, 67)'
+const COR_APP_SEC = 'rgba(255, 0, 0, 0.151)'
+
 const AssinaturasScreen = ({navigation}: Props) => {
     const [assinaturas, setAssinaturas] = useState<Assinatura[]>([])
     const [beneficios, setBeneficios] = useState<Beneficio[]>([])
@@ -55,7 +58,7 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
     const getNomeBeneficio = (idBeneficio: number) => {
         const beneficio = beneficios.find((b) => b.id === idBeneficio)
-        return beneficio ? beneficio.nome : `Sede #${idBeneficio}`
+        return beneficio ? beneficio.nome : `Beneficio #${idBeneficio}`
     } 
 
     const renderItem = ({item}: {item: Assinatura}) => (
@@ -151,7 +154,7 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
             <Text style={styles.titulo}>Assinaturas</Text>
             {carregamento ? (
-                <ActivityIndicator size="large" color="rgb(2, 109, 25)"/>
+                <ActivityIndicator size="large" color={COR_APP} />
             ) : (
                 <FlatList
                     data={assinaturas}
@@ -203,8 +206,8 @@ const styles = StyleSheet.create({
         marginBottom: 2
     },
     card: {
-        backgroundColor: 'rgba(207, 67, 67, 0.23)',
-        borderColor: 'rgb(207, 67, 67)',
+        backgroundColor: COR_APP_SEC,
+        borderColor: COR_APP,
         padding: 12,
         borderRadius: 14,
         borderWidth: 3,
@@ -212,7 +215,7 @@ const styles = StyleSheet.create({
     },
     containerCabecalho: {
         borderBottomWidth: 3,
-        borderBottomColor: 'rgb(207, 67, 67)',
+        borderBottomColor: COR_APP,
         borderStyle: 'dashed',
         paddingBottom: 6,
         marginBottom: 8
@@ -270,7 +273,7 @@ const styles = StyleSheet.create({
         fontSize: 13
     },
     deleteButton: {
-        backgroundColor: 'rgba(255,0,0, 0.85)',
+        backgroundColor: COR_APP,
         borderWidth: 1,
         borderColor: '#444',
         paddingVertical: 6,
