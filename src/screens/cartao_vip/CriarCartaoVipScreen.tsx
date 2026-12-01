@@ -25,8 +25,8 @@ const CriarCartaoVIPScreen = ({navigation}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resEspectador, resAssinatura] = await Promise.all([
-            fetch('http://localhost:8000/espectador/'),
-            fetch('http://localhost:8000/assinatura/'),
+            fetch('http://localhost:8000/espectador/', {cache: 'no-store'}),
+            fetch('http://localhost:8000/assinatura/', {cache: 'no-store'}),
         ])
         const dataEspectador = await resEspectador.json()
         const dataDivulgacaoEvento = await resAssinatura.json()
