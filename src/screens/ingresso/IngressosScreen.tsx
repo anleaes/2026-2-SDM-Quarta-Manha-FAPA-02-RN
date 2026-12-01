@@ -20,7 +20,7 @@ export type Ingresso = {
     id: number,
     espectador: number,
     evento_divulgado: number,
-    cupom_aplicado: number,
+    cupom_aplicado: number | null,
     venda: number,
     preco_final: string,
     validado: boolean
