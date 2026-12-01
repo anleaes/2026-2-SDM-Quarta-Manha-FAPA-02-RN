@@ -15,8 +15,8 @@ const EditarBeneficioScreen = ({route, navigation}: Props) => {
 
     const { beneficio } = route.params
     
-    const [nome, setNome] = useState('')
-    const [descricao, setDescricao] = useState('')
+    const [nome, setNome] = useState(beneficio.nome)
+    const [descricao, setDescricao] = useState(beneficio.descricao)
 
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
