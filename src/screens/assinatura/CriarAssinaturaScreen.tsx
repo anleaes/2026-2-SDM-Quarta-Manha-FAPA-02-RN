@@ -1,13 +1,11 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
-import Ionicons from "@react-native-vector-icons/ionicons"
+import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
-import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Beneficio } from "../beneficio/BeneficiosScreen";
-import { validatePathConfig } from "@react-navigation/native";
 
 type Props = DrawerScreenProps<DrawerParamList, 'CriarAssinatura'>
 
@@ -412,7 +410,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,
