@@ -89,7 +89,7 @@ const CriarAssinaturaScreen = ({navigation}: Props) => {
             
             formData.append("nome", nome.trim())
             formData.append("descricao", descricao.trim())
-            formData.append("custo_mensal", custo_mensal.trim())
+            formData.append("custo_mensal", custo_mensal.replace(',', '.').trim())
 
             //necessário inserir individualmente porque senão o formData converte os itens do array pra string
             //gerando erro de tipagem ao ser processado pelo django
