@@ -94,7 +94,7 @@ const CartoesVIPScreen = ({navigation}: Props) => {
 
             {/*Linha tracejada*/}
             <View style={styles.containerCabecalho}>
-                <Text style={styles.nome}>CARTAO VIP : #{item.id}</Text>
+                <Text style={styles.nome}>CARTÃO VIP : #{item.id}</Text>
             </View>
 
             {/*ID*/}
