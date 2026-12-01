@@ -113,7 +113,7 @@ const EditarAssinaturaScreen = ({route, navigation}: Props) => {
             }
 
             const res = await fetch(`http://localhost:8000/assinatura/${assinatura.id}/`, {
-                method: 'PUT',
+                method: 'PATCH',
                 body: formData
             })
 
