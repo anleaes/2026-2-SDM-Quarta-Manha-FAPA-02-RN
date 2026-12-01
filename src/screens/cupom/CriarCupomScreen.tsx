@@ -27,7 +27,7 @@ const CriarCupomScreen = ({navigation}: Props) => {
     //Buscar na API os eventos para montar o checkbox m2m
     const fetchEventos = async() => {
         try{
-            const res = await fetch('http://localhost:8000/evento/')
+            const res = await fetch('http://localhost:8000/evento/', {cache: 'no-store'})
             const data = await res.json()
             setEventosValidos(data)
         }catch(e){
@@ -123,16 +123,16 @@ const CriarCupomScreen = ({navigation}: Props) => {
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}>Porcentagem de desconto (%):</Text>
                         </View>
+                    
+                        <TextInput
+                            value={porcentagemDesconto}
+                            onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
+                            keyboardType="numeric"
+                            style={styles.input}
+                            placeholder="Ex: 1-100"
+                            placeholderTextColor='#777'
+                        />
                     </View>
-                    <TextInput
-                        value={porcentagemDesconto}
-                        onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
-                        keyboardType="numeric"
-                        style={styles.input}
-                        placeholder="Ex: 1-100"
-                        placeholderTextColor='#777'
-                    />
-
 
                     {/*Data de vencimento*/}
                     <View style={styles.campoGrupo}>
