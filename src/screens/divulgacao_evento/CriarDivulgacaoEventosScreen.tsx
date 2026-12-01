@@ -193,7 +193,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
                             value={horarioComeco}
                             onChangeText={setHorarioComeco}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
@@ -208,7 +208,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
                             value={horarioFim}
                             onChangeText={setHorarioFim}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
