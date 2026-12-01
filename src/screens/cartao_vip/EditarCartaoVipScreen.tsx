@@ -116,7 +116,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
                 <View style={styles.formCard}>
 
 
-                    {/*Evento*/}
+                    {/*Espectador*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}> Espectador: </Text>
@@ -130,21 +130,21 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
                         </Picker>
                     </View>
                     
-                    {/*Sede*/}
+                    {/*Assinatura*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}> Assinatura: </Text>
                         </View>
 
                         <Picker selectedValue={assinaturaId} onValueChange={setAssinaturaId}>
-                            <Picker.Item label="Selecione uma sede" value={0} />
+                            <Picker.Item label="Selecione uma assinatura" value={0} />
                             {assinatura.map((a) => (
                                 <Picker.Item key={a.id} label={a.nome} value={a.id}/>
                             ))}
                         </Picker>
                     </View>
 
-                    {/*Data*/}
+                    {/*Validade*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}>Validade:</Text>
