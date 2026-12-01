@@ -71,6 +71,26 @@ const EditarEspectadorScreen = ({route, navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!sede_de_registro){
+            setErro('O Sede de registro é obrigatório.')
+            return
+        }
+
+        if(!data_nascimento.trim()){
+            setErro('O campo Data de Nascimento é obrigatório.')
+            return
+        }
+
+        if(!telefone.trim()){
+            setErro('O campo Telefone é obrigatório.')
+            return
+        }
+
+        if(!email.trim()){
+            setErro('O campo E-mail é obrigatório.')
+            return
+        }
         setErro('')
         setSaving(true)
 
