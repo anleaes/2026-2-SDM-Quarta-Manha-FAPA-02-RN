@@ -143,7 +143,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
     //converter ID do evento para nome
     const getNomeEvento = (id:number) => {
-        const encontrado = espectador.find((ev) => ev.id === id)
+        const encontrado = evento.find((e) => e.id === id)
         return encontrado ? encontrado.nome : `Evento #${id}`
     }
 
