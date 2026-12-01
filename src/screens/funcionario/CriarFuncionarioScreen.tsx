@@ -92,6 +92,26 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
             return
         }
 
+        if(!data_nascimento.trim()){
+            setErro('O campo Data de Nascimento é obrigatório.')
+            return
+        }
+
+        if(!telefone.trim()){
+            setErro('O campo Telefone é obrigatório.')
+            return
+        }
+
+        if(!email.trim()){
+            setErro('O campo E-mail é obrigatório.')
+            return
+        }
+
+        if(!salario.trim()){
+            setErro('O campo Salario é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
 
@@ -108,8 +128,8 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
                     email: email,
                     genero: genero,
                     cargo: cargo,
-                    salario: salario.trim(),
-                    multiplicador_comissao: parseFloat(multiplicador_comissao.trim()),
+                    salario: salario.replace(',', '.').trim(),
+                    multiplicador_comissao: parseFloat(multiplicador_comissao.replace(',', '.').trim()) || 0,
                     turno_trabalho: turno_trabalho,
                     sede_de_trabalho: sede_de_trabalho,
                 })
