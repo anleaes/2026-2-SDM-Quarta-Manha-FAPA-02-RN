@@ -85,6 +85,11 @@ const EditarAssinaturaScreen = ({route, navigation}: Props) => {
             return
         }
 
+        if(!custo_mensal.trim()) {
+            setErro('Coloque algum valor em custo mensal.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{

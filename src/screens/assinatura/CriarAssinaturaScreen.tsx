@@ -82,6 +82,11 @@ const CriarAssinaturaScreen = ({navigation}: Props) => {
             return
         }
 
+        if(!custo_mensal.trim()) {
+            setErro('Coloque algum valor em custo mensal.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{
@@ -206,7 +211,7 @@ const CriarAssinaturaScreen = ({navigation}: Props) => {
                         <TextInput
                             value={custo_mensal}
                             onChangeText={setCustoMensal}
-                            style={[styles.input, styles.input]}
+                            style={[styles.input]}
                             keyboardType="decimal-pad"
                             placeholder="1.0"
                             placeholderTextColor='#777'
