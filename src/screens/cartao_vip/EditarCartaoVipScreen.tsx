@@ -9,7 +9,7 @@ import { Espectador } from "../espectador/EspectadoresScreen";
 
 type Props = DrawerScreenProps<DrawerParamList, "EditarCartaoVIP">
 
-const COR_ENTIDADE = 'rgb(67, 88, 207)'
+const COR_ENTIDADE = 'rgb(221, 42, 42)'
 
 
 
