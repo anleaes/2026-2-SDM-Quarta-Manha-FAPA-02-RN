@@ -170,7 +170,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
                             value={data_nascimento}
                             onChangeText={setDataNascimento}
                             style={styles.input}
-                            placeholder="AAAA-MM--DD"
+                            placeholder="AAAA-MM-DD"
                             placeholderTextColor="#777"
                         />
                     </View>
