@@ -127,7 +127,7 @@ const EspectadoresScreen = ({navigation}: Props) => {
 
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}>Ads Por Email: </Text>
-                {String(item.ads_por_email) ? "Sim" : "Não"}
+                {item.ads_por_email ? "Sim" : "Não"}
             </Text>
 
         </View>
