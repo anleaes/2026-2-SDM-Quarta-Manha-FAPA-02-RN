@@ -225,7 +225,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Gênero*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Gênero: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Gênero: </Text>
+                        </View>
                         <Picker selectedValue={genero} onValueChange={setGenero}>
                             {GENEROS.map(g => (
                                 <Picker.Item key={g.value} label={g.label} value={g.value} />
@@ -235,7 +237,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Cargo*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Cargo: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Cargo: </Text>
+                        </View>
                         <Picker selectedValue={cargo} onValueChange={setCargo}>
                             {CARGOS.map(c => (
                                 <Picker.Item key={c.value} label={c.label} value={c.value} />
@@ -245,7 +249,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Sede de Trabalho*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Sede de Trabalho: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Sede de Trabalho: </Text>
+                        </View>
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_trabalho} onValueChange={setSedeTrabalho}>
@@ -287,7 +293,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Turno de Trabalho*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Turno De Trabalho: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Turno De Trabalho: </Text>
+                        </View>
                         <Picker selectedValue={turno_trabalho} onValueChange={setTurnoTrabalho}>
                             {TURNOS_TRABALHO.map(tt => (
                                 <Picker.Item key={tt.value} label={tt.label} value={tt.value} />
