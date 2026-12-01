@@ -52,7 +52,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
         setEspectador(dataEspectador)
         setEventoDivulgado(dataDivulgacaoEvento)
         setVenda(dataVenda)
-        setCupom(dataCupom ?? 0 )
+        setCupom(dataCupom)
         setEvento(dataEvento)
 
         }catch(e){
@@ -64,7 +64,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
         useCallback(() => {
             setEspectadorId(ingresso.espectador)
             setEventoDivulgadoId(ingresso.evento_divulgado)
-            setCupomId(ingresso.cupom_aplicado)
+            setCupomId(ingresso.cupom_aplicado ?? 0)
             setVendaId(ingresso.venda)
             setValidado(ingresso.validado)
             setErro('')
@@ -81,11 +81,6 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
         if(!eventoDivulgadoId){
             setErro('Selecione pelo menos um evento divulgado válido.')
-            return
-        }
-
-        if(!cupomId){
-            setErro('Selecione pelo menos um cupom válido.')
             return
         }
 
@@ -107,7 +102,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
                     espectador: espectadorId,
                     evento_divulgado: eventoDivulgadoId,
-                    cupom_aplicado: cupomId,
+                    cupom_aplicado: cupomId === 0 ? null : cupomId,
                     venda: vendaId,
                     validado: validado
                 })
