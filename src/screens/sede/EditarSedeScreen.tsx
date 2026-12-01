@@ -48,6 +48,17 @@ const EditarSedeScreen = ({route, navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!endereco.trim()){
+            setErro('O campo Endereço é obrigatório.')
+            return
+        }
+
+        if(!cnpj.trim()){
+            setErro('O campo CNPJ é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{
