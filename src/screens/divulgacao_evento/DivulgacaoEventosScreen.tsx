@@ -123,7 +123,7 @@ const DivulgacaoEventoScreen = ({navigation}: Props) => {
 
             {/*Data*/} 
             <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Data de Vencimento: </Text>
+                <Text style={styles.label}> Data: </Text>
                 {item.data}
             </Text>
 
