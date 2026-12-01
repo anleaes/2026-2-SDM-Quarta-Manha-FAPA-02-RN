@@ -170,7 +170,7 @@ const IngressosScreen = ({navigation}: Props) => {
             {/*Preço final*/} 
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}> Preço Final: </Text>
-                {item.preco_final}
+                R${item.preco_final}
             </Text>
 
             {/*Validado*/} 
