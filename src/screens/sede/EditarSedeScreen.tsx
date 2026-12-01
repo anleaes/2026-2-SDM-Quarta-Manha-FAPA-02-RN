@@ -150,7 +150,9 @@ const EditarSedeScreen = ({route, navigation}: Props) => {
 
                     {/*Status*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Status: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Status:</Text>
+                        </View>
                         <Picker selectedValue={status} onValueChange={setStatus}>
                             {SEDE_STATUS.map(s => (
                                 <Picker.Item key={s.value} label={s.label} value={s.value} />
