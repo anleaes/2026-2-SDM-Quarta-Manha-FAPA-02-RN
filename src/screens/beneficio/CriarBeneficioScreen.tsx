@@ -104,7 +104,9 @@ const CriarBeneficioScreen = ({navigation}: Props) => {
                             value={descricao}
                             onChangeText={setDescricao}
                             style={[styles.input, styles.textArea]}
-                            placeholder="Descreva do Beneficio"
+                            multiline
+                            textAlignVertical="top"
+                            placeholder="Descreva o Beneficio"
                             placeholderTextColor="#777"
                         />
                     </View>
