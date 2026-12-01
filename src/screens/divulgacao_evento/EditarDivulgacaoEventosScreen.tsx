@@ -32,8 +32,8 @@ const EditarDivulgacaoEventoScreen = ({navigation, route}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resEvento, resSede] = await Promise.all([
-                fetch('http://localhost:8000/evento/'),
-                fetch('http://localhost:8000/sede/')
+                fetch('http://localhost:8000/evento/', {cache: 'no-store'}),
+                fetch('http://localhost:8000/sede/', {cache: 'no-store'})
             ])
             const dataEvento = await resEvento.json()
             const dataSede = await resSede.json()
