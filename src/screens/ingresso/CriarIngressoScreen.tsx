@@ -80,11 +80,6 @@ const CriarIngressoScreen = ({navigation}: Props) => {
             return
         }
 
-        if(!cupomId){
-            setErro('Selecione pelo menos um cupom válido.')
-            return
-        }
-
         if(!vendaId){
             setErro('Selecione pelo menos uma venda válida.')
             return
@@ -103,7 +98,7 @@ const CriarIngressoScreen = ({navigation}: Props) => {
 
                     espectador: espectadorId,
                     evento_divulgado: eventoDivulgadoId,
-                    cupom_aplicado: cupomId,
+                    cupom_aplicado: cupomId === 0 ? null : cupomId,
                     venda: vendaId,
                     validado: validado
                 })
