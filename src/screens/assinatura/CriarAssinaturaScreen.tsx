@@ -28,7 +28,7 @@ const CriarAssinaturaScreen = ({navigation}: Props) => {
     //Buscar na API os eventos para montar o checkbox m2m
     const fetchBeneficios = async() => {
         try{
-            const res = await fetch('http://localhost:8000/beneficio/')
+            const res = await fetch('http://localhost:8000/beneficio/', {cache: 'no-store'})
             const data = await res.json()
             setBeneficiosGeral(data)
         }catch(e){
