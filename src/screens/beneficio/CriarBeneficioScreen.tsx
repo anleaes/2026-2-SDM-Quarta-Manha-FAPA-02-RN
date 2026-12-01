@@ -35,6 +35,12 @@ const CriarBeneficioScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!descricao.trim()){
+            setErro('O campo Descrição é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{
