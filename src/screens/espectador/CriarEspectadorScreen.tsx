@@ -200,7 +200,9 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/*Gênero*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Gênero: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Gênero:</Text>
+                        </View>
                         <Picker selectedValue={genero} onValueChange={setGenero}>
                             {GENEROS.map(g => (
                                 <Picker.Item key={g.value} label={g.label} value={g.value} />
@@ -210,7 +212,9 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/*Sede de Registro*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Sede de Registro: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Sede de Registro:</Text>
+                        </View>
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_registro} onValueChange={setSedeRegistro}>
