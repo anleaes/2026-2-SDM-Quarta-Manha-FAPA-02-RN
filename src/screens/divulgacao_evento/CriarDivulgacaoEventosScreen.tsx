@@ -31,8 +31,8 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resEvento, resSede] = await Promise.all([
-                fetch('http://localhost:8000/evento/'),
-                fetch('http://localhost:8000/sede/')
+                fetch('http://localhost:8000/evento/', {cache: 'no-store'}),
+                fetch('http://localhost:8000/sede/', {cache: 'no-store'})
             ])
             const dataEvento = await resEvento.json()
             const dataSede = await resSede.json()
@@ -66,7 +66,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
         }
 
         if(!sedeId){
-            setErro('Selecione pelo menos um evento válido.')
+            setErro('Selecione uma sede válida.')
             return
         }
 
@@ -193,7 +193,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
                             value={horarioComeco}
                             onChangeText={setHorarioComeco}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
@@ -208,7 +208,7 @@ const CriarDivulgacaoEvento = ({navigation}: Props) => {
                             value={horarioFim}
                             onChangeText={setHorarioFim}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

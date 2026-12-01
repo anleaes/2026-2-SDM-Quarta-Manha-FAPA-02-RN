@@ -27,7 +27,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
     const [espectadorId, setEspectadorId] = useState(ingresso.espectador)
     const [eventoDivulgadoId, setEventoDivulgadoId] = useState(ingresso.evento_divulgado)
-    const [cupomId, setCupomId] = useState(ingresso.cupom_aplicado)
+    const [cupomId, setCupomId] = useState(ingresso.cupom_aplicado ?? 0) //fallback para 0 para evitar bug no picker
     const [vendaId, setVendaId] = useState(ingresso.venda)
     const [validado, setValidado] = useState(ingresso.validado)
     
@@ -64,7 +64,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
         useCallback(() => {
             setEspectadorId(ingresso.espectador)
             setEventoDivulgadoId(ingresso.evento_divulgado)
-            setCupomId(ingresso.cupom_aplicado)
+            setCupomId(ingresso.cupom_aplicado ?? 0)
             setVendaId(ingresso.venda)
             setValidado(ingresso.validado)
             setErro('')
@@ -81,11 +81,6 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
         if(!eventoDivulgadoId){
             setErro('Selecione pelo menos um evento divulgado válido.')
-            return
-        }
-
-        if(!cupomId){
-            setErro('Selecione pelo menos um cupom válido.')
             return
         }
 
@@ -107,7 +102,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
                     espectador: espectadorId,
                     evento_divulgado: eventoDivulgadoId,
-                    cupom_aplicado: cupomId,
+                    cupom_aplicado: cupomId === 0 ? null : cupomId,
                     venda: vendaId,
                     validado: validado
                 })
@@ -148,7 +143,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
     //converter ID do evento para nome
     const getNomeEvento = (id:number) => {
-        const encontrado = espectador.find((ev) => ev.id === id)
+        const encontrado = evento.find((e) => e.id === id)
         return encontrado ? encontrado.nome : `Evento #${id}`
     }
 
@@ -387,7 +382,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

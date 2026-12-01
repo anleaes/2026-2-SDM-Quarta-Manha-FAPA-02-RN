@@ -1,7 +1,7 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator"
 import Ionicons from "@react-native-vector-icons/ionicons"
 import { DrawerScreenProps } from "@react-navigation/drawer"
-import { useFocusEffect } from "expo-router"
+import { useFocusEffect } from "@react-navigation/native"
 import { useCallback, useState } from "react"
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { Evento } from "../evento/EventosScreen"
@@ -27,7 +27,7 @@ const CriarCupomScreen = ({navigation}: Props) => {
     //Buscar na API os eventos para montar o checkbox m2m
     const fetchEventos = async() => {
         try{
-            const res = await fetch('http://localhost:8000/evento/')
+            const res = await fetch('http://localhost:8000/evento/', {cache: 'no-store'})
             const data = await res.json()
             setEventosValidos(data)
         }catch(e){
@@ -123,16 +123,16 @@ const CriarCupomScreen = ({navigation}: Props) => {
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}>Porcentagem de desconto (%):</Text>
                         </View>
+                    
+                        <TextInput
+                            value={porcentagemDesconto}
+                            onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
+                            keyboardType="numeric"
+                            style={styles.input}
+                            placeholder="Ex: 1-100"
+                            placeholderTextColor='#777'
+                        />
                     </View>
-                    <TextInput
-                        value={porcentagemDesconto}
-                        onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
-                        keyboardType="numeric"
-                        style={styles.input}
-                        placeholder="Ex: 1-100"
-                        placeholderTextColor='#777'
-                    />
-
 
                     {/*Data de vencimento*/}
                     <View style={styles.campoGrupo}>
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

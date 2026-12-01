@@ -9,7 +9,7 @@ import { Espectador } from "../espectador/EspectadoresScreen";
 
 type Props = DrawerScreenProps<DrawerParamList, "EditarCartaoVIP">
 
-const COR_ENTIDADE = 'rgb(67, 88, 207)'
+const COR_ENTIDADE = 'rgb(221, 42, 42)'
 
 
 
@@ -19,7 +19,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
 
     const [espectador, setEspectador] = useState<Espectador[]>([]) 
     const [assinatura, setAssinatura] = useState<Assinatura[]>([])
-    const [espectadorId, setEspetadorId] = useState(cartaoVIP.espectador)
+    const [espectadorId, setEspectadorId] = useState(cartaoVIP.espectador)
     const [assinaturaId, setAssinaturaId] = useState(cartaoVIP.assinatura)
     const [validade, setValidade] = useState(cartaoVIP.validade)
     const [saving, setSaving] = useState(false)
@@ -28,8 +28,8 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resEspectador, resAssinatura] = await Promise.all([
-            fetch('http://localhost:8000/espectador/'),
-            fetch('http://localhost:8000/assinatura/'),
+            fetch('http://localhost:8000/espectador/', {cache: 'no-store'}),
+            fetch('http://localhost:8000/assinatura/', {cache: 'no-store'}),
         ])
         const dataEspectador = await resEspectador.json()
         const dataDivulgacaoEvento = await resAssinatura.json()
@@ -44,7 +44,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
 
     useFocusEffect(
         useCallback(() => {
-            setEspetadorId(cartaoVIP.espectador)
+            setEspectadorId(cartaoVIP.espectador)
             setAssinaturaId(cartaoVIP.assinatura)
             setValidade(cartaoVIP.validade)
             setErro('')
@@ -60,7 +60,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
         }
 
         if(!assinaturaId){
-            setErro('Selecione pelo menos uma assinatura válido.')
+            setErro('Selecione uma assinatura válida.')
             return
         }
 
@@ -116,13 +116,13 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
                 <View style={styles.formCard}>
 
 
-                    {/*Evento*/}
+                    {/*Espectador*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}> Espectador: </Text>
                         </View>
                     
-                        <Picker  selectedValue={espectadorId} onValueChange={setEspetadorId}>
+                        <Picker  selectedValue={espectadorId} onValueChange={setEspectadorId}>
                             <Picker.Item label="Selecione um espectador" value={0} />
                             {espectador.map((e) => (
                                 <Picker.Item key={e.id} label={e.nome} value={e.id}/>
@@ -130,21 +130,21 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
                         </Picker>
                     </View>
                     
-                    {/*Sede*/}
+                    {/*Assinatura*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}> Assinatura: </Text>
                         </View>
 
                         <Picker selectedValue={assinaturaId} onValueChange={setAssinaturaId}>
-                            <Picker.Item label="Selecione uma sede" value={0} />
+                            <Picker.Item label="Selecione uma assinatura" value={0} />
                             {assinatura.map((a) => (
                                 <Picker.Item key={a.id} label={a.nome} value={a.id}/>
                             ))}
                         </Picker>
                     </View>
 
-                    {/*Data*/}
+                    {/*Validade*/}
                     <View style={styles.campoGrupo}>
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}>Validade:</Text>
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

@@ -36,7 +36,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
     const [telefone, setTelefone] = useState('')
     const [email, setEmail] = useState('')
 
-    const [genero, setGenero] = useState('')
+    const [genero, setGenero] = useState('M') //evitar que volte 400 do django
 
     const [cargo, setCargo] = useState('')
     const [sede_de_trabalho, setSedeTrabalho] = useState(0)
@@ -68,7 +68,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
             setDataNascimento("")
             setTelefone("")
             setEmail("")
-            setGenero("")
+            setGenero("M")
             
             setCargo('Atendente')
             setSedeTrabalho(0)
@@ -86,6 +86,32 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!sede_de_trabalho){
+            setErro('O campo Sede de Trabalho é obrigatório.')
+            return
+        }
+
+        if(!data_nascimento.trim()){
+            setErro('O campo Data de Nascimento é obrigatório.')
+            return
+        }
+
+        if(!telefone.trim()){
+            setErro('O campo Telefone é obrigatório.')
+            return
+        }
+
+        if(!email.trim()){
+            setErro('O campo E-mail é obrigatório.')
+            return
+        }
+
+        if(!salario.trim()){
+            setErro('O campo Salario é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
 
@@ -102,8 +128,8 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
                     email: email,
                     genero: genero,
                     cargo: cargo,
-                    salario: salario.trim(),
-                    multiplicador_comissao: parseFloat(multiplicador_comissao.trim()),
+                    salario: salario.replace(',', '.').trim(),
+                    multiplicador_comissao: parseFloat(multiplicador_comissao.replace(',', '.').trim()) || 0,
                     turno_trabalho: turno_trabalho,
                     sede_de_trabalho: sede_de_trabalho,
                 })
@@ -164,7 +190,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
                             value={data_nascimento}
                             onChangeText={setDataNascimento}
                             style={styles.input}
-                            placeholder="AAAA-MM--DD"
+                            placeholder="AAAA-MM-DD"
                             placeholderTextColor="#777"
                         />
                     </View>
@@ -199,7 +225,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Gênero*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Gênero: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Gênero: </Text>
+                        </View>
                         <Picker selectedValue={genero} onValueChange={setGenero}>
                             {GENEROS.map(g => (
                                 <Picker.Item key={g.value} label={g.label} value={g.value} />
@@ -209,7 +237,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Cargo*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Cargo: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Cargo: </Text>
+                        </View>
                         <Picker selectedValue={cargo} onValueChange={setCargo}>
                             {CARGOS.map(c => (
                                 <Picker.Item key={c.value} label={c.label} value={c.value} />
@@ -219,10 +249,13 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Sede de Trabalho*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Sede de Trabalho: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Sede de Trabalho: </Text>
+                        </View>
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_trabalho} onValueChange={setSedeTrabalho}>
+                            <Picker.Item label="Selecione uma sede" value={0} />
                             {sedes.map(s => (
                                 <Picker.Item key={s.id} label={s.nome} value={s.id} />
                             ))}
@@ -261,7 +294,9 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                     {/*Turno de Trabalho*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Turno De Trabalho: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Turno De Trabalho: </Text>
+                        </View>
                         <Picker selectedValue={turno_trabalho} onValueChange={setTurnoTrabalho}>
                             {TURNOS_TRABALHO.map(tt => (
                                 <Picker.Item key={tt.value} label={tt.label} value={tt.value} />
@@ -388,7 +423,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

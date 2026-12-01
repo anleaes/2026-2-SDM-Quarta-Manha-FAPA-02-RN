@@ -20,7 +20,7 @@ export type Ingresso = {
     id: number,
     espectador: number,
     evento_divulgado: number,
-    cupom_aplicado: number,
+    cupom_aplicado: number | null,
     venda: number,
     preco_final: string,
     validado: boolean
@@ -71,7 +71,7 @@ const IngressosScreen = ({navigation}: Props) => {
         const res = await fetch(`http://localhost:8000/ingresso/${id}/`, {
             method: 'DELETE',
         })
-        setVenda(prev => prev.filter(ingresso => ingresso.id !== id))
+        setIngresso(prev => prev.filter(ingresso => ingresso.id !== id))
     }
 
     //converter ID do espectador para nome
@@ -82,7 +82,7 @@ const IngressosScreen = ({navigation}: Props) => {
     
     //converter ID do evento para nome
     const getNomeEvento = (id:number) => {
-        const encontrado = espectador.find((ev) => ev.id === id)
+        const encontrado = evento.find((ev) => ev.id === id)
         return encontrado ? encontrado.nome : `Evento #${id}`
     }
     
@@ -95,7 +95,8 @@ const IngressosScreen = ({navigation}: Props) => {
     }
 
     //converter ID do cupom para nome
-    const getNomeCupom = (id:number) => {
+    const getNomeCupom = (id:number | null) => { {/*Null se ingresso não tiver cupom*/}
+        if(!id) return 'Nenhum'
         const encontrado = cupom.find((c) => c.id === id)
         if (!encontrado) return `Cupom #${id}`
         return `ID: #${encontrado.id} -  Porcentagem: ${encontrado.porcentagem_desconto}% - Data Vencimento: ${encontrado.data_vencimento}`
@@ -169,7 +170,7 @@ const IngressosScreen = ({navigation}: Props) => {
             {/*Preço final*/} 
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}> Preço Final: </Text>
-                {item.preco_final}
+                R${item.preco_final}
             </Text>
 
             {/*Validado*/} 

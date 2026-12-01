@@ -16,7 +16,7 @@ const EditarEventoScreen = ({route, navigation}: Props) => {
     const { evento } = route.params
 
     const [nome, setNome] = useState(evento.nome)
-    const [descricao, setDescricao] = useState('')
+    const [descricao, setDescricao] = useState(evento.descricao || '')
     const [banner, setBanner] = useState<ImagePicker.ImagePickerAsset | null>(null)
     const [regras, setRegras] = useState<DocumentPicker.DocumentPickerAsset | null>(null)
     const [saving, setSaving] = useState(false)
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

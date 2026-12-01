@@ -27,7 +27,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
     const [telefone, setTelefone] = useState('')
     const [email, setEmail] = useState('')
 
-    const [genero, setGenero] = useState('')
+    const [genero, setGenero] = useState('M')
     const [sede_de_registro, setSedeRegistro] = useState(0)
     const [ads_por_email, setAds] = useState(true)
 
@@ -55,7 +55,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
             setDataNascimento("")
             setTelefone("")
             setEmail("")
-            setGenero("")
+            setGenero("M")
             setSedeRegistro(0)
             setAds(true)
 
@@ -69,6 +69,27 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!sede_de_registro){
+            setErro('O Sede de registro é obrigatório.')
+            return
+        }
+
+        if(!data_nascimento.trim()){
+            setErro('O campo Data de Nascimento é obrigatório.')
+            return
+        }
+
+        if(!telefone.trim()){
+            setErro('O campo Telefone é obrigatório.')
+            return
+        }
+
+        if(!email.trim()){
+            setErro('O campo E-mail é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
 
@@ -179,7 +200,9 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/*Gênero*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Gênero: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Gênero:</Text>
+                        </View>
                         <Picker selectedValue={genero} onValueChange={setGenero}>
                             {GENEROS.map(g => (
                                 <Picker.Item key={g.value} label={g.label} value={g.value} />
@@ -189,10 +212,13 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/*Sede de Registro*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Sede de Registro: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Sede de Registro:</Text>
+                        </View>
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_registro} onValueChange={setSedeRegistro}>
+                            <Picker.Item  label="Selecione uma sede" value={0} />
                             {sedes.map(s => (
                                 <Picker.Item key={s.id} label={s.nome} value={s.id} />
                             ))}
@@ -201,7 +227,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
 
                     {/* Ads por Email */}
                     <View style={styles.campoGrupo}>
-                        <Checkbox label="Ads por Email" value={ads_por_email} onValueChange={setAds} />
+                        <Checkbox  label="Ads por Email" value={ads_por_email} onValueChange={setAds} />
                     </View>
 
                     {/*Botão para envio*/}
@@ -321,7 +347,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

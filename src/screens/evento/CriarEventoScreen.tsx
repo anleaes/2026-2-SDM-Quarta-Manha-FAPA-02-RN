@@ -71,6 +71,13 @@ const CriarEventoScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!descricao.trim()){
+            setErro('O campo Descricao é obrigatório.')
+            return
+        }
+
+
         setErro('')
         setSaving(true)
         try{
@@ -363,7 +370,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,
