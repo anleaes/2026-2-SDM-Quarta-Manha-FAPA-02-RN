@@ -27,7 +27,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
 
     const [espectadorId, setEspectadorId] = useState(ingresso.espectador)
     const [eventoDivulgadoId, setEventoDivulgadoId] = useState(ingresso.evento_divulgado)
-    const [cupomId, setCupomId] = useState(ingresso.cupom_aplicado)
+    const [cupomId, setCupomId] = useState(ingresso.cupom_aplicado ?? 0) //fallback para 0 para evitar bug no picker
     const [vendaId, setVendaId] = useState(ingresso.venda)
     const [validado, setValidado] = useState(ingresso.validado)
     
@@ -52,7 +52,7 @@ const EditarIngressoScreen = ({navigation, route}: Props ) => {
         setEspectador(dataEspectador)
         setEventoDivulgado(dataDivulgacaoEvento)
         setVenda(dataVenda)
-        setCupom(dataCupom)
+        setCupom(dataCupom ?? 0 )
         setEvento(dataEvento)
 
         }catch(e){
