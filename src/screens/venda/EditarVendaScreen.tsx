@@ -33,8 +33,8 @@ const EditarVendaScreen = ({navigation, route}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resFuncionario, resEspectador] = await Promise.all([
-                fetch('http://localhost:8000/funcionario/'),
-                fetch('http://localhost:8000/espectador/')
+                fetch('http://localhost:8000/funcionario/', {cache: 'no-store'}),
+                fetch('http://localhost:8000/espectador/', {cache: 'no-store'})
             ])
             const dataFuncionario = await resFuncionario.json()
             const dataEspectador = await resEspectador.json()

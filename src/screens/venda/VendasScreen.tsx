@@ -93,7 +93,7 @@ const VendasScreen = ({navigation}: Props) => {
         const nomeEvento = evento ? evento.nome : `Evento #${ing.evento_divulgado}`
         const dataEvento = divulgacao ? divulgacao.data : ''
 
-        return `ID: #${ing.id} - Espectador: ${espectadorNome} - Data: ${dataEvento} - Evento: ${nomeEvento} - Preço: ${ing.preco_final} - Validado: ${ing.validado ? "Validado" : "Não validado"}`
+        return `ID: #${ing.id} - Espectador: ${espectadorNome} - Data: ${dataEvento} - Evento: ${nomeEvento} - Preço: R$${ing.preco_final} - Validado: ${ing.validado ? "Validado" : "Não validado"}`
     }
 
     const renderItem = ({item}: {item: Venda}) => {
