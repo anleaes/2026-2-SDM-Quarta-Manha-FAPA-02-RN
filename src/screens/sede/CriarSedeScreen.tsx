@@ -23,7 +23,7 @@ const CriarSedeScreen = ({navigation}: Props) => {
     const [nome, setNome] = useState('')
     const [endereco, setEndereco] = useState('')
     const [cnpj, setCnpj] = useState('')
-    const [status, setStatus] = useState('')
+    const [status, setStatus] = useState('F') // Se enviado vazio, o django devolve erro 400
 
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
@@ -34,7 +34,7 @@ const CriarSedeScreen = ({navigation}: Props) => {
             setNome("")
             setEndereco("")
             setCnpj("")
-            setStatus("")
+            setStatus("F")
 
             setErro('')
         }, [])
