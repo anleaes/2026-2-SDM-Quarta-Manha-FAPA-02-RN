@@ -19,7 +19,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
 
     const [espectador, setEspectador] = useState<Espectador[]>([]) 
     const [assinatura, setAssinatura] = useState<Assinatura[]>([])
-    const [espectadorId, setEspetadorId] = useState(cartaoVIP.espectador)
+    const [espectadorId, setEspectadorId] = useState(cartaoVIP.espectador)
     const [assinaturaId, setAssinaturaId] = useState(cartaoVIP.assinatura)
     const [validade, setValidade] = useState(cartaoVIP.validade)
     const [saving, setSaving] = useState(false)
@@ -44,7 +44,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
 
     useFocusEffect(
         useCallback(() => {
-            setEspetadorId(cartaoVIP.espectador)
+            setEspectadorId(cartaoVIP.espectador)
             setAssinaturaId(cartaoVIP.assinatura)
             setValidade(cartaoVIP.validade)
             setErro('')
@@ -122,7 +122,7 @@ const EditarCartaoVipScreen = ({navigation, route}: Props) => {
                             <Text style={styles.label}> Espectador: </Text>
                         </View>
                     
-                        <Picker  selectedValue={espectadorId} onValueChange={setEspetadorId}>
+                        <Picker  selectedValue={espectadorId} onValueChange={setEspectadorId}>
                             <Picker.Item label="Selecione um espectador" value={0} />
                             {espectador.map((e) => (
                                 <Picker.Item key={e.id} label={e.nome} value={e.id}/>
