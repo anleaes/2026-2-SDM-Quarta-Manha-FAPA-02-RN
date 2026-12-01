@@ -94,13 +94,13 @@ const CuponsScreen = ({navigation}: Props) => {
 
             {/*Porcentagem*/}
             <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Porcentagem de desconto:</Text>
-                {item.porcentagem_desconto}
+                <Text style={styles.label}> Porcentagem de desconto: </Text>
+                {item.porcentagem_desconto}%
             </Text>
 
             {/*Data vencimento*/}
             <Text style={styles.campoTexto}>
-                <Text style={styles.label}> Data de Vencimento:</Text>
+                <Text style={styles.label}> Data de Vencimento: </Text>
                 {item.data_vencimento}
             </Text>
 
