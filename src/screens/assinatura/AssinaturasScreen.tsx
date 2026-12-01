@@ -1,10 +1,10 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
-import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { useFocusEffect } from "@react-navigation/native";
 import { Beneficio } from "../beneficio/BeneficiosScreen";
 
 
@@ -126,18 +126,14 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
             <Text style={styles.label}>[ Benefícios ]</Text>
             <View>
-                {item.beneficios.map((beneficioId) => (
+                {item.beneficios.length === 0 ? (
+                    <Text style={styles.campoTexto}>Nenhum beneficio vinculado</Text>
+                ) : item.beneficios.map((beneficioId) => (
                     <Text key={beneficioId} style={styles.itemBeneficio}>
                         • {getNomeBeneficio(beneficioId)}
                     </Text>
                 ))}
             </View>
-
-            
-
-
-            
-
         </View>
     )
 
