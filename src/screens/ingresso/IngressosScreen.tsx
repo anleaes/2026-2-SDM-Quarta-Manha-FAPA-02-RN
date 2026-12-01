@@ -95,7 +95,8 @@ const IngressosScreen = ({navigation}: Props) => {
     }
 
     //converter ID do cupom para nome
-    const getNomeCupom = (id:number) => {
+    const getNomeCupom = (id:number | null) => { {/*Null se ingresso não tiver cupom*/}
+        if(!id) return 'Nenhum'
         const encontrado = cupom.find((c) => c.id === id)
         if (!encontrado) return `Cupom #${id}`
         return `ID: #${encontrado.id} -  Porcentagem: ${encontrado.porcentagem_desconto}% - Data Vencimento: ${encontrado.data_vencimento}`
