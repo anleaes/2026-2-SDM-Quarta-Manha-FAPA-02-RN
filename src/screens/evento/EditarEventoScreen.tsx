@@ -16,7 +16,7 @@ const EditarEventoScreen = ({route, navigation}: Props) => {
     const { evento } = route.params
 
     const [nome, setNome] = useState(evento.nome)
-    const [descricao, setDescricao] = useState('')
+    const [descricao, setDescricao] = useState(evento.descricao || '')
     const [banner, setBanner] = useState<ImagePicker.ImagePickerAsset | null>(null)
     const [regras, setRegras] = useState<DocumentPicker.DocumentPickerAsset | null>(null)
     const [saving, setSaving] = useState(false)
