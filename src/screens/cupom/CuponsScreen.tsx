@@ -76,7 +76,7 @@ const CuponsScreen = ({navigation}: Props) => {
                     style={styles.deleteButton}
                     onPress={() => handleDelete(item.id)}
                 >
-                    <Text>Deletar</Text>
+                    <Text style={styles.buttonText}>Deletar</Text>
                 </TouchableOpacity>
             </View>
 
