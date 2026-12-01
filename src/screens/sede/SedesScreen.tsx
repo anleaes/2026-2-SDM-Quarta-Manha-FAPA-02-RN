@@ -112,8 +112,7 @@ const SedesScreen = ({navigation}: Props) => {
                     data={sedes}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
-                    style={styles.listaContainer}
+                    contentContainerStyle = {{paddingBottom: 110}}
                 />
             )}
             <TouchableOpacity
