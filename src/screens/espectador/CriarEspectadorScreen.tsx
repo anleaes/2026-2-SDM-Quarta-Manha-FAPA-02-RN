@@ -27,7 +27,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
     const [telefone, setTelefone] = useState('')
     const [email, setEmail] = useState('')
 
-    const [genero, setGenero] = useState('')
+    const [genero, setGenero] = useState('M')
     const [sede_de_registro, setSedeRegistro] = useState(0)
     const [ads_por_email, setAds] = useState(true)
 
@@ -55,7 +55,7 @@ const CriarEspectadorScreen = ({navigation}: Props) => {
             setDataNascimento("")
             setTelefone("")
             setEmail("")
-            setGenero("")
+            setGenero("M")
             setSedeRegistro(0)
             setAds(true)
 

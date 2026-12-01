@@ -68,7 +68,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
             setDataNascimento("")
             setTelefone("")
             setEmail("")
-            setGenero("")
+            setGenero("M")
             
             setCargo('Atendente')
             setSedeTrabalho(0)
