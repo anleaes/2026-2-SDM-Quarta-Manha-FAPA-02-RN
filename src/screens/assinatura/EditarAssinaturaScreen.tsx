@@ -1,8 +1,8 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
+import { useFocusEffect } from "@react-navigation/native";
 import * as ImagePicker from 'expo-image-picker';
-import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Beneficio } from "../beneficio/BeneficiosScreen";
@@ -38,7 +38,7 @@ const EditarAssinaturaScreen = ({route, navigation}: Props) => {
         }
     }
 
-
+    
     useFocusEffect(
         useCallback(() => {
             setIcone(null)
