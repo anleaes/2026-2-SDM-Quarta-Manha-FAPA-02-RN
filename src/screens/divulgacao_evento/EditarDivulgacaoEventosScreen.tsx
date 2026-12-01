@@ -67,7 +67,7 @@ const EditarDivulgacaoEventoScreen = ({navigation, route}: Props) => {
         }
 
         if(!sedeId){
-            setErro('Selecione pelo menos um evento válido.')
+            setErro('Selecione pelo menos um sede válido.')
             return
         }
 
@@ -197,7 +197,7 @@ const EditarDivulgacaoEventoScreen = ({navigation, route}: Props) => {
                             value={horarioComeco}
                             onChangeText={setHorarioComeco}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
@@ -212,7 +212,7 @@ const EditarDivulgacaoEventoScreen = ({navigation, route}: Props) => {
                             value={horarioFim}
                             onChangeText={setHorarioFim}
                             style={styles.input}
-                            placeholder="HH-MM-SS (ex: 11:42:01)"
+                            placeholder="HH:MM:SS (ex: 11:42:01)"
                             maxLength={8}
                         />
                     </View>
