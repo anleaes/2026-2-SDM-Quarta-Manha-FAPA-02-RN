@@ -115,7 +115,7 @@ const EditarVendaScreen = ({navigation, route}: Props) => {
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 {/*Titulo*/}
                 <View style={styles.tituloBox}>
-                    <Text style={styles.titulo}>CRIAR VENDA</Text>
+                    <Text style={styles.titulo}>EDITAR VENDA</Text>
                 </View>
 
                 <View style={styles.formCard}>
