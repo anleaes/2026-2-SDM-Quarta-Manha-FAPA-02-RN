@@ -71,6 +71,13 @@ const CriarEventoScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!descricao.trim()){
+            setErro('O campo Descricao é obrigatório.')
+            return
+        }
+
+
         setErro('')
         setSaving(true)
         try{
