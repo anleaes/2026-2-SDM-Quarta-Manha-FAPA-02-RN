@@ -74,7 +74,7 @@ const EditarCupomScreen = ({route, navigation}: Props) => {
 
         try{
             const res = await fetch(`http://localhost:8000/cupom/${cupom.id}/`, {
-                method: 'PUT',
+                method: 'PATCH',
                 headers: {
                     "Content-Type": "application/json"
                 },
