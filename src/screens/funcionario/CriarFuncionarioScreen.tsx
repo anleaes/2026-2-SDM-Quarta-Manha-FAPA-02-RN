@@ -255,6 +255,7 @@ const CriarFuncionarioScreen = ({navigation}: Props) => {
 
                         {/* TODO: lógica de carregamento */}
                         <Picker selectedValue={sede_de_trabalho} onValueChange={setSedeTrabalho}>
+                            <Picker.Item label="Selecione uma sede" value={0} />
                             {sedes.map(s => (
                                 <Picker.Item key={s.id} label={s.nome} value={s.id} />
                             ))}
