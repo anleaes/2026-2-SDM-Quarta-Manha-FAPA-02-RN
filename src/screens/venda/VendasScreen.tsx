@@ -88,7 +88,7 @@ const VendasScreen = ({navigation}: Props) => {
     //Preparar ingresso para listagem
     const formatarIngresso = (ing: Ingresso) => {
         const espectadorNome = getNomePagador(ing.espectador)
-        const divulgacao = divulgacaoEvento.find((d) => d.id == ing.evento_divulgado)
+        const divulgacao = divulgacaoEvento.find((d) => d.id === ing.evento_divulgado)
         const evento = divulgacao ? eventos.find((e) => e.id === divulgacao.evento) : null
         const nomeEvento = evento ? evento.nome : `Evento #${ing.evento_divulgado}`
         const dataEvento = divulgacao ? divulgacao.data : ''
