@@ -73,6 +73,23 @@ const VendasScreen = ({navigation}: Props) => {
         setVenda(prev => prev.filter(venda => venda.id !== id))
     }
 
+    const handleStatus = async (id:number, status_f:string) => {
+        const res = await fetch(`http://localhost:8000/venda/${id}/`, {
+            method: 'PATCH',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                status: status_f
+            })
+        })
+        setVenda(
+            venda.map((item) => 
+                item.id === id ? {...item, status: status_f} : item
+            )
+        )
+    }
+
     //converter ID do funcionario para nome
     const getNomeFuncionario = (id:number) => {
         const encontrado = funcionario.find((f) => f.id === id)
@@ -105,6 +122,19 @@ const VendasScreen = ({navigation}: Props) => {
 
                 {/*Botoes card*/}
                 <View style={styles.cardBotoes}>
+
+
+                    <TouchableOpacity
+                        style={styles.finalizarButton}
+                        onPress={() => {
+                            item.status = 'CO'
+                            handleStatus(item.id, item.status)
+                            setVenda({status: item.status})
+                        }}
+                    >
+                        <Text style={styles.buttonText}>Finalizar</Text>
+                    </TouchableOpacity>
+
                     <TouchableOpacity
                         style={styles.editButton}
                         onPress={() => navigation.navigate("EditarVenda", {venda: item})}
@@ -280,6 +310,14 @@ const styles = StyleSheet.create({
     },
     editButton: {
         backgroundColor: 'rgba(255, 230, 0, 0.9)',
+        borderWidth: 1,
+        borderColor: '#444',
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+        borderRadius: 10,
+    },
+    finalizarButton: {
+        backgroundColor: 'rgba(0, 255, 0, 0.9)',
         borderWidth: 1,
         borderColor: '#444',
         paddingVertical: 6,
