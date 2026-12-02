@@ -74,6 +74,7 @@ const VendasScreen = ({navigation}: Props) => {
     }
 
     const handleStatus = async (id:number, status_f:string) => {
+        
         const res = await fetch(`http://localhost:8000/venda/${id}/`, {
             method: 'PATCH',
             headers: {
@@ -127,9 +128,12 @@ const VendasScreen = ({navigation}: Props) => {
                     <TouchableOpacity
                         style={styles.finalizarButton}
                         onPress={() => {
-                            item.status = 'CO'
-                            handleStatus(item.id, item.status)
-                            setVenda({status: item.status})
+                            ingressoVenda.map((ing) => {
+                                if(ing.venda > 0) {
+                                    item.status = 'CO'
+                                    handleStatus(item.id, item.status)
+                                }
+                            })
                         }}
                     >
                         <Text style={styles.buttonText}>Finalizar</Text>
