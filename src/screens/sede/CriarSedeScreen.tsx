@@ -23,7 +23,7 @@ const CriarSedeScreen = ({navigation}: Props) => {
     const [nome, setNome] = useState('')
     const [endereco, setEndereco] = useState('')
     const [cnpj, setCnpj] = useState('')
-    const [status, setStatus] = useState('')
+    const [status, setStatus] = useState('F') // Se enviado vazio, o django devolve erro 400
 
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
@@ -34,7 +34,7 @@ const CriarSedeScreen = ({navigation}: Props) => {
             setNome("")
             setEndereco("")
             setCnpj("")
-            setStatus("")
+            setStatus("F")
 
             setErro('')
         }, [])
@@ -46,6 +46,17 @@ const CriarSedeScreen = ({navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!endereco.trim()){
+            setErro('O campo Endereço é obrigatório.')
+            return
+        }
+
+        if(!cnpj.trim()){
+            setErro('O campo CNPJ é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{
@@ -139,7 +150,9 @@ const CriarSedeScreen = ({navigation}: Props) => {
 
                     {/*Status*/}
                     <View style={styles.campoGrupo}>
-                        <Text> Status: </Text>
+                        <View style={styles.labelContainer}>
+                            <Text style={styles.label}>Status:</Text>
+                        </View>
                         <Picker selectedValue={status} onValueChange={setStatus}>
                             {SEDE_STATUS.map(s => (
                                 <Picker.Item key={s.value} label={s.label} value={s.value} />
@@ -264,7 +277,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

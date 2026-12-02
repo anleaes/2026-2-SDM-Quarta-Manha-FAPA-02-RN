@@ -15,8 +15,8 @@ const EditarBeneficioScreen = ({route, navigation}: Props) => {
 
     const { beneficio } = route.params
     
-    const [nome, setNome] = useState('')
-    const [descricao, setDescricao] = useState('')
+    const [nome, setNome] = useState(beneficio.nome)
+    const [descricao, setDescricao] = useState(beneficio.descricao)
 
     const [saving, setSaving] = useState(false)
     const [erro, setErro] = useState('')
@@ -37,6 +37,12 @@ const EditarBeneficioScreen = ({route, navigation}: Props) => {
             setErro('O campo Nome é obrigatório.')
             return
         }
+
+        if(!descricao.trim()){
+            setErro('O campo Descrição é obrigatório.')
+            return
+        }
+
         setErro('')
         setSaving(true)
         try{
@@ -106,7 +112,9 @@ const EditarBeneficioScreen = ({route, navigation}: Props) => {
                             value={descricao}
                             onChangeText={setDescricao}
                             style={[styles.input, styles.textArea]}
-                            placeholder="Descreva do Beneficio"
+                            multiline
+                            textAlignVertical="top"
+                            placeholder="Descreva o Beneficio"
                             placeholderTextColor="#777"
                         />
                     </View>
@@ -231,7 +239,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

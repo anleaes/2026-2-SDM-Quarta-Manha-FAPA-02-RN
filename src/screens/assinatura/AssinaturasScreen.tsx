@@ -1,10 +1,10 @@
 import { DrawerParamList } from "@/navigation/DrawNavigator";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
-import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { useFocusEffect } from "@react-navigation/native";
 import { Beneficio } from "../beneficio/BeneficiosScreen";
 
 
@@ -18,6 +18,9 @@ export type Assinatura = {
     custo_mensal: string;
     beneficios: number[];
 }
+
+const COR_APP= 'rgb(207, 67, 67)'
+const COR_APP_SEC = 'rgba(255, 0, 0, 0.151)'
 
 const AssinaturasScreen = ({navigation}: Props) => {
     const [assinaturas, setAssinaturas] = useState<Assinatura[]>([])
@@ -55,7 +58,7 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
     const getNomeBeneficio = (idBeneficio: number) => {
         const beneficio = beneficios.find((b) => b.id === idBeneficio)
-        return beneficio ? beneficio.nome : `Sede #${idBeneficio}`
+        return beneficio ? beneficio.nome : `Beneficio #${idBeneficio}`
     } 
 
     const renderItem = ({item}: {item: Assinatura}) => (
@@ -118,23 +121,19 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}>Custo Mensal: </Text>
-                {item.custo_mensal}
+                R${item.custo_mensal}
             </Text>
 
             <Text style={styles.label}>[ Benefícios ]</Text>
             <View>
-                {item.beneficios.map((beneficioId) => (
-                                        <Text key={beneficioId} style={styles.itemBeneficio}>
-                                            • {getNomeBeneficio(beneficioId)}
-                                        </Text>
-                                    ))}
+                {item.beneficios.length === 0 ? (
+                    <Text style={styles.campoTexto}>Nenhum beneficio vinculado</Text>
+                ) : item.beneficios.map((beneficioId) => (
+                    <Text key={beneficioId} style={styles.itemBeneficio}>
+                        • {getNomeBeneficio(beneficioId)}
+                    </Text>
+                ))}
             </View>
-
-            
-
-
-            
-
         </View>
     )
 
@@ -151,13 +150,13 @@ const AssinaturasScreen = ({navigation}: Props) => {
 
             <Text style={styles.titulo}>Assinaturas</Text>
             {carregamento ? (
-                <ActivityIndicator size="large" color="rgb(2, 109, 25)"/>
+                <ActivityIndicator size="large" color={COR_APP} />
             ) : (
                 <FlatList
                     data={assinaturas}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
+                    contentContainerStyle = {{paddingBottom: 110}}
                     style={styles.listaContainer}
                 />
             )}
@@ -203,8 +202,8 @@ const styles = StyleSheet.create({
         marginBottom: 2
     },
     card: {
-        backgroundColor: 'rgba(207, 67, 67, 0.23)',
-        borderColor: 'rgb(207, 67, 67)',
+        backgroundColor: COR_APP_SEC,
+        borderColor: COR_APP,
         padding: 12,
         borderRadius: 14,
         borderWidth: 3,
@@ -212,7 +211,7 @@ const styles = StyleSheet.create({
     },
     containerCabecalho: {
         borderBottomWidth: 3,
-        borderBottomColor: 'rgb(207, 67, 67)',
+        borderBottomColor: COR_APP,
         borderStyle: 'dashed',
         paddingBottom: 6,
         marginBottom: 8
@@ -237,7 +236,8 @@ const styles = StyleSheet.create({
     banner:{
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 6
+        marginBottom: 6,
+        gap: 6
     },
     bannerThumb:{
         width: 70,
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
         fontSize: 13
     },
     deleteButton: {
-        backgroundColor: 'rgba(255,0,0, 0.85)',
+        backgroundColor: COR_APP,
         borderWidth: 1,
         borderColor: '#444',
         paddingVertical: 6,

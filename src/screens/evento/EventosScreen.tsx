@@ -133,7 +133,7 @@ const EventosScreen = ({navigation}: Props) => {
                     data={eventos}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
+                    contentContainerStyle = {{paddingBottom: 110}}
                     style={styles.listaContainer}
                 />
             )}
@@ -208,7 +208,8 @@ const styles = StyleSheet.create({
     banner:{
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 6
+        marginBottom: 6,
+        gap: 6
     },
     bannerThumb:{
         width: 70,
@@ -219,7 +220,8 @@ const styles = StyleSheet.create({
     linhaCampo: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 4
+        marginBottom: 4,
+        gap: 6
     },
     linkRegras: {
         color: '#1a0dab',

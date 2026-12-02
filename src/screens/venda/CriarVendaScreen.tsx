@@ -35,8 +35,8 @@ const CriarVendaScreen = ({navigation}: Props) => {
     const fetchForeigns = async() => {
         try{
             const [resFuncionario, resEspectador] = await Promise.all([
-                fetch('http://localhost:8000/funcionario/'),
-                fetch('http://localhost:8000/espectador/')
+                fetch('http://localhost:8000/funcionario/', {cache: 'no-store'}),
+                fetch('http://localhost:8000/espectador/', {cache: 'no-store'})
             ])
             const dataFuncionario = await resFuncionario.json()
             const dataEspectador = await resEspectador.json()
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

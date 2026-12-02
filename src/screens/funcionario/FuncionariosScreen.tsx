@@ -3,7 +3,7 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Sede } from "../sede/SedesScreen";
 
 
@@ -135,11 +135,11 @@ const FuncionariosScreen = ({navigation}: Props) => {
            
             <Text style={styles.campoTexto}>
                 <Text style={styles.label}>Salário: </Text>
-                {String(item.salario)}
+                R${String(item.salario)}
             </Text>
 
             <Text style={styles.campoTexto}>
-                <Text style={styles.label}>Multiplicado Comissão: </Text>
+                <Text style={styles.label}>Multiplicador de Comissão: </Text>
                 {String(item.multiplicador_comissao)}
             </Text>
 
@@ -155,11 +155,11 @@ const FuncionariosScreen = ({navigation}: Props) => {
     return (
         <View style={styles.container}>
 
-            {/* <Image
+            <Image
                 source={require('@/assets/images/bg_padrao.jpg')}
                 style={[StyleSheet.absoluteFill, styles.bgImage]}
                 resizeMode="cover"
-            /> */}
+            />
 
             <Text style={styles.titulo}>Funcionarios</Text>
             {carregamento ? (
@@ -169,7 +169,7 @@ const FuncionariosScreen = ({navigation}: Props) => {
                     data={funcionario}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
+                    contentContainerStyle = {{paddingBottom: 110}}
                     style={styles.listaContainer}
                 />
             )}

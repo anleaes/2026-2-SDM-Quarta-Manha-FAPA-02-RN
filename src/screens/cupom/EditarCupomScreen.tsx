@@ -74,7 +74,7 @@ const EditarCupomScreen = ({route, navigation}: Props) => {
 
         try{
             const res = await fetch(`http://localhost:8000/cupom/${cupom.id}/`, {
-                method: 'PUT',
+                method: 'PATCH',
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -121,16 +121,16 @@ const EditarCupomScreen = ({route, navigation}: Props) => {
                         <View style={styles.labelContainer}>
                             <Text style={styles.label}>Porcentagem de desconto (%):</Text>
                         </View>
+                    
+                        <TextInput
+                            value={porcentagemDesconto}
+                            onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
+                            keyboardType="numeric"
+                            style={styles.input}
+                            placeholder="Ex: 1-100"
+                            placeholderTextColor='#777'
+                        />
                     </View>
-                    <TextInput
-                        value={porcentagemDesconto}
-                        onChangeText={(text) => setPorcentagemDesconto(text.replace(/[^0-9]/g, ''))}
-                        keyboardType="numeric"
-                        style={styles.input}
-                        placeholder="Ex: 1-100"
-                        placeholderTextColor='#777'
-                    />
-
 
                     {/*Data de vencimento*/}
                     <View style={styles.campoGrupo}>
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
         width: 200,
         height: 50,
         backgroundColor: '#868f9f',
-        borderColor: '42474e',
+        borderColor: '#42474e',
         borderWidth: 3,
         borderBottomWidth: 6,
         borderRadius: 16,

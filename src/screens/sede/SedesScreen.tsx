@@ -3,7 +3,7 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = DrawerScreenProps<DrawerParamList, 'Sede'>
 
@@ -98,11 +98,11 @@ const SedesScreen = ({navigation}: Props) => {
     return (
         <View style={styles.container}>
 
-            {/* <Image
+            <Image
                 source={require('@/assets/images/bg_padrao.jpg')}
                 style={[StyleSheet.absoluteFill, styles.bgImage]}
                 resizeMode="cover"
-            /> */}
+            />
 
             <Text style={styles.titulo}>Sedes</Text>
             {carregamento ? (
@@ -112,8 +112,7 @@ const SedesScreen = ({navigation}: Props) => {
                     data={sedes}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={renderItem}
-                    contentContainerStyle = {{paddingBottom: 20}}
-                    style={styles.listaContainer}
+                    contentContainerStyle = {{paddingBottom: 110}}
                 />
             )}
             <TouchableOpacity
